@@ -463,7 +463,7 @@ const Sales = () => {
                         {venta.moneda} ({venta.codigo_moneda})
                       </td>
                       <td>{Number(venta.monto || 0).toFixed(2)}</td>
-                      <td>{venta.tipo_cambio ? Number(venta.tipo_cambio).toFixed(4) : "-"}</td>
+                      <td>{venta.tipo_cambio ? Number(venta.tipo_cambio).toFixed(2) : "-"}</td>
                       <td>{montoEnBolivianos(venta).toFixed(2)}</td>
                       <td>{venta.observacion || "-"}</td>
                       <td>

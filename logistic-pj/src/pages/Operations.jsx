@@ -1692,7 +1692,7 @@ const Operations = () => {
                 <td>{item.tipo_costo || "-"}</td>
                 <td>{item.moneda ? `${item.moneda} (${item.codigo_moneda})` : "-"}</td>
                 <td>{Number(item.monto || 0).toFixed(2)}</td>
-                <td>{item.tipo_cambio ? Number(item.tipo_cambio).toFixed(4) : "-"}</td>
+                <td>{item.tipo_cambio ? Number(item.tipo_cambio).toFixed(2) : "-"}</td>
                 <td>{montoMovimientoEnBolivianos(item).toFixed(2)}</td>
                 <td>{item.observacion || "-"}</td>
                 <td className="text-center">
@@ -1891,7 +1891,7 @@ const Operations = () => {
                 <td className="text-center">{item.tipo_costo || "-"}</td>
                 <td className="text-center">{item.moneda ? `${item.moneda} (${item.codigo_moneda})` : "-"}</td>
                 <td className="text-center">{Number(item.monto || 0).toFixed(2)}</td>
-                <td className="text-center">{item.tipo_cambio ? Number(item.tipo_cambio).toFixed(4) : "-"}</td>
+                <td className="text-center">{item.tipo_cambio ? Number(item.tipo_cambio).toFixed(2) : "-"}</td>
                 <td className="text-center">{montoMovimientoEnBolivianos(item).toFixed(2)}</td>
                 <td className="text-center">{item.observacion || "-"}</td>
               </tr>

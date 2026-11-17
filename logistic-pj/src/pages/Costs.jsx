@@ -607,7 +607,7 @@ const Costs = () => {
                           {costo.moneda} ({costo.codigo_moneda})
                         </td>
                         <td>{Number(costo.monto || 0).toFixed(2)}</td>
-                        <td>{costo.tipo_cambio ? Number(costo.tipo_cambio).toFixed(4) : "-"}</td>
+                        <td>{costo.tipo_cambio ? Number(costo.tipo_cambio).toFixed(2) : "-"}</td>
                         <td>{montoEnBolivianos(costo).toFixed(2)}</td>
                         <td>{costo.observacion || "-"}</td>
                         <td>
