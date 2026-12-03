@@ -54,11 +54,11 @@ router.post("/", async (req, res) => {
     const { descripcion, codigo } = req.body;
 
     if (!descripcion || !String(descripcion).trim()) {
-      return res.status(400).json({ error: "La descripcion es obligatoria." });
+      return res.status(400).json({ error: "La descripción es obligatoria." });
     }
 
     if (!codigo || !String(codigo).trim()) {
-      return res.status(400).json({ error: "El codigo es obligatorio." });
+      return res.status(400).json({ error: "El código es obligatorio." });
     }
 
     const [result] = await db.query(
@@ -86,11 +86,11 @@ router.put("/:id_moneda", async (req, res) => {
     const { descripcion, codigo, estado } = req.body;
 
     if (!descripcion || !String(descripcion).trim()) {
-      return res.status(400).json({ error: "La descripcion es obligatoria." });
+      return res.status(400).json({ error: "La descripción es obligatoria." });
     }
 
     if (!codigo || !String(codigo).trim()) {
-      return res.status(400).json({ error: "El codigo es obligatorio." });
+      return res.status(400).json({ error: "El código es obligatorio." });
     }
 
     const [result] = await db.query(

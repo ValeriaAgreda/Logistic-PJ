@@ -46,7 +46,7 @@ const EXTENSIONES_DOCUMENTO_PERMITIDAS = new Set([
   ".jpeg",
   ".png",
 ]);
-const MENSAJE_ARCHIVO_INVALIDO = "Solo se permiten archivos Word, Excel, PDF o imagenes.";
+const MENSAJE_ARCHIVO_INVALIDO = "Solo se permiten archivos Word, Excel, PDF o imágenes.";
 
 const sanitizarNombreArchivo = (nombre) =>
   String(nombre || "documento")
@@ -87,15 +87,15 @@ const validarDocumento = (body) => {
   const errores = [];
 
   if (!body.id_tipo_documento || Number.isNaN(Number(body.id_tipo_documento))) {
-    errores.push("Selecciona un tipo de documento valido.");
+    errores.push("Selecciona un tipo de documento válido.");
   }
 
   if (!body.id_operacion || Number.isNaN(Number(body.id_operacion))) {
-    errores.push("Selecciona una operacion valida.");
+    errores.push("Selecciona una operación válida.");
   }
 
   if (!normalizarTexto(body.numero_documento)) {
-    errores.push("El numero de documento es obligatorio.");
+    errores.push("El número de documento es obligatorio.");
   }
 
   if (!normalizarTexto(body.fecha_documento)) {
@@ -115,7 +115,7 @@ const validarDocumento = (body) => {
   }
 
   if (!normalizarTexto(body.descripcion)) {
-    errores.push("La descripcion es obligatoria.");
+    errores.push("La descripción es obligatoria.");
   }
 
   return errores;
@@ -190,7 +190,7 @@ router.post("/", async (req, res) => {
 
     if (relaciones.includes(false)) {
       return res.status(400).json({
-        error: "El tipo de documento o la operacion no existen o estan inactivos.",
+        error: "El tipo de documento o la operación no existen o están inactivos.",
       });
     }
 
@@ -261,7 +261,7 @@ router.put("/:id_documento", async (req, res) => {
 
     if (relaciones.includes(false)) {
       return res.status(400).json({
-        error: "El tipo de documento o la operacion no existen o estan inactivos.",
+        error: "El tipo de documento o la operación no existen o están inactivos.",
       });
     }
 

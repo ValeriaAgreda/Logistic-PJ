@@ -1,3 +1,4 @@
+import RequiredMark from "../components/RequiredMark";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { API_BASE_URL } from "../config/api";
 import "../styles/insurance.css";
@@ -107,10 +108,10 @@ const InsuranceAI = () => {
         if (res.ok) {
           setResultado(data);
         } else if (res.status !== 404) {
-          setError(data?.detalle || data?.error || "No se pudo cargar la recomendacion guardada.");
+          setError(data?.detalle || data?.error || "No se pudo cargar la recomendación guardada.");
         }
       } catch (err) {
-        setError(err.message || "No se pudo cargar la recomendacion guardada.");
+        setError(err.message || "No se pudo cargar la recomendación guardada.");
       } finally {
         setLoadingSaved(false);
       }
@@ -121,7 +122,7 @@ const InsuranceAI = () => {
 
   const generarRecomendacion = async () => {
     if (!idOperacion) {
-      setError("Selecciona una operacion.");
+      setError("Selecciona una operación.");
       return;
     }
 
@@ -129,7 +130,7 @@ const InsuranceAI = () => {
       serviceAllowsContainers(operacionSeleccionada) && !isLclOperation(operacionSeleccionada);
 
     if (requiresContainer && contenedoresOperacion.length === 0) {
-      setError("Esta operacion requiere al menos un contenedor asignado.");
+      setError("Esta operación requiere al menos un contenedor asignado.");
       return;
     }
 
@@ -143,7 +144,7 @@ const InsuranceAI = () => {
 
       setResultado(data);
     } catch (err) {
-      setError(err.message || "No se pudo generar la recomendacion.");
+      setError(err.message || "No se pudo generar la recomendación.");
     } finally {
       setLoading(false);
     }
@@ -153,9 +154,9 @@ const InsuranceAI = () => {
     <div className="insurance-container flex-grow-1 p-4">
       <div className="d-flex justify-content-between align-items-center mb-3">
         <div>
-          <h1 className="page-title m-0">Recomendacion de Seguros IA</h1>
+          <h1 className="page-title m-0">Recomendación de Seguros IA</h1>
           <small className="text-muted">
-            Selecciona una operacion para que Gemini evalue la carga, ruta y nacionalizacion.
+            Selecciona una operación para que Gemini evalúe la carga, ruta y nacionalización.
           </small>
         </div>
       </div>
@@ -166,7 +167,7 @@ const InsuranceAI = () => {
         <div className="col-12 col-xl-5">
           <div className="ui-card insurance-panel">
             <div className="mb-3">
-              <label className="form-label">Operacion</label>
+              <label className="form-label">Operación<RequiredMark /></label>
               <select
                 className="form-select"
                 value={idOperacion}
@@ -176,7 +177,7 @@ const InsuranceAI = () => {
                 }}
                 disabled={loadingData}
               >
-                <option value="">Seleccionar operacion</option>
+                <option value="">Seleccionar operación</option>
                 {operaciones.map((operacion) => (
                   <option key={operacion.id_operacion} value={operacion.id_operacion}>
                     {operacion.codigo_operacion} - {operacion.origen} a {operacion.destino}
@@ -244,8 +245,8 @@ const InsuranceAI = () => {
 
             {resultado?.desactualizada ? (
               <div className="alert alert-warning mt-3 mb-0">
-                La operacion fue modificada desde la ultima evaluacion. La recomendacion mostrada
-                esta desactualizada y puede volver a generarse.
+                La operación fue modificada desde la última evaluación. La recomendación mostrada
+                está desactualizada y puede volver a generarse.
               </div>
             ) : null}
 
@@ -258,12 +259,12 @@ const InsuranceAI = () => {
               {loading
                 ? "Generando..."
                 : loadingSaved
-                  ? "Buscando recomendacion..."
+                  ? "Buscando recomendación..."
                   : resultado?.vigente
-                    ? "Recomendacion vigente"
+                    ? "Recomendación vigente"
                     : resultado?.desactualizada
-                      ? "Actualizar recomendacion"
-                    : "Generar recomendacion"}
+                      ? "Actualizar recomendación"
+                    : "Generar recomendación"}
             </button>
           </div>
         </div>
@@ -275,7 +276,7 @@ const InsuranceAI = () => {
               <table className="table table-sm table-bordered align-middle m-0">
                 <thead className="table-light">
                   <tr>
-                    <th>Numero</th>
+                    <th>Número</th>
                     <th>Tipo</th>
                     <th>Naviera</th>
                     <th>Peso bruto</th>
@@ -296,15 +297,15 @@ const InsuranceAI = () => {
                         {isLclOperation(operacionSeleccionada)
                           ? `Carga suelta LCL: cantidad ${operacionSeleccionada?.cantidad || "-"}, volumen ${operacionSeleccionada?.volumen ?? "-"}, peso ${operacionSeleccionada?.peso ?? "-"}`
                           : serviceAllowsContainers(operacionSeleccionada)
-                            ? "Esta operacion permite contenedores, pero aun no tiene asignados."
-                            : "Este tipo de servicio se evalua con producto, ruta y datos de operacion."}
+                            ? "Esta operación permite contenedores, pero aún no tiene asignados."
+                            : "Este tipo de servicio se evalúa con producto, ruta y datos de operación."}
                       </td>
                     </tr>
                   ) : null}
                   {!idOperacion ? (
                     <tr>
                       <td colSpan={4} className="text-center text-muted py-3">
-                        Selecciona una operacion.
+                        Selecciona una operación.
                       </td>
                     </tr>
                   ) : null}
@@ -320,7 +321,7 @@ const InsuranceAI = () => {
                 <div className="insurance-result-grid">
                   <div>
                     <span>Requiere seguro</span>
-                    <strong>{resultado.requiere_seguro ? "Si" : "No"}</strong>
+                    <strong>{resultado.requiere_seguro ? "Sí" : "No"}</strong>
                   </div>
                   <div>
                     <span>Nivel de riesgo</span>
@@ -336,7 +337,7 @@ const InsuranceAI = () => {
                   </div>
                   {resultado.codigo_seguro_recomendado ? (
                     <div>
-                      <span>Codigo de cobertura</span>
+                      <span>Código de cobertura</span>
                       <strong>{resultado.codigo_seguro_recomendado}</strong>
                     </div>
                   ) : null}
@@ -397,7 +398,7 @@ const InsuranceAI = () => {
                 ) : null}
 
                 <div className="mt-3">
-                  <span className="insurance-label">Metricas usadas</span>
+                  <span className="insurance-label">Métricas usadas</span>
                   {Array.isArray(resultado.motivos) && resultado.motivos.length ? (
                     <ul className="insurance-motives">
                       {resultado.motivos.map((motivo) => (
@@ -416,7 +417,7 @@ const InsuranceAI = () => {
               </>
             ) : (
               <p className="text-muted mb-0">
-                Genera una recomendacion para ver el nivel de riesgo y el tipo de seguro sugerido.
+                Genera una recomendación para ver el nivel de riesgo y el tipo de seguro sugerido.
               </p>
             )}
           </div>

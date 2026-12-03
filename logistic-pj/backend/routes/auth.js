@@ -152,10 +152,10 @@ const sendResetPasswordEmail = async ({ correo, nombre, resetLink }) => {
   await mailer.sendMail({
     from: process.env.SMTP_FROM || process.env.SMTP_USER,
     to: correo,
-    subject: "Recuperacion de contraseña",
+    subject: "Recuperación de contraseña",
     html: `
       <div style="font-family: Arial, sans-serif; line-height: 1.5; color: #1f2937;">
-        <h2 style="margin-bottom: 8px;">Recuperacion de contraseña</h2>
+        <h2 style="margin-bottom: 8px;">Recuperación de contraseña</h2>
         <p>Hola ${nombre || "usuario"}, recibimos una solicitud para restablecer tu contraseña.</p>
         <p>
           Haz clic en el siguiente enlace para continuar:
@@ -367,7 +367,7 @@ router.get("/me", async (req, res) => {
 
     return res.json({ user });
   } catch (err) {
-    console.error("Error al validar la sesion:", err);
+    console.error("Error al validar la sesión:", err);
     return res.status(500).json({ error: "Error en el servidor" });
   }
 });
@@ -378,7 +378,7 @@ router.post("/logout", (_req, res) => {
     sameSite: "lax",
   });
 
-  return res.json({ message: "Sesion cerrada correctamente." });
+  return res.json({ message: "Sesión cerrada correctamente." });
 });
 
 router.post("/forgot-password", async (req, res) => {
@@ -408,7 +408,7 @@ router.post("/forgot-password", async (req, res) => {
     if (rows.length === 0 || rows[0].estado !== 1) {
       return res.json({
         message:
-          "Si el correo esta registrado, recibirás instrucciones para recuperar tu contraseña.",
+          "Si el correo está registrado, recibirás instrucciones para recuperar tu contraseña.",
       });
     }
 
@@ -421,22 +421,22 @@ router.post("/forgot-password", async (req, res) => {
     });
 
     if (!emailResult.delivered) {
-      console.log(`Recuperacion de contraseña para ${user.correo}: ${resetLink}`);
+      console.log(`Recuperación de contraseña para ${user.correo}: ${resetLink}`);
     }
 
     return res.json({
       message:
-        "Si el correo esta registrado, recibirás instrucciones para recuperar tu contraseña.",
+        "Si el correo está registrado, recibirás instrucciones para recuperar tu contraseña.",
       ...(emailResult.delivered
         ? {}
         : {
             dev_reset_link: resetLink,
             dev_message:
-              "SMTP no esta configurado. Se devuelve el enlace solo para desarrollo.",
+              "SMTP no está configurado. Se devuelve el enlace solo para desarrollo.",
           }),
     });
   } catch (err) {
-    console.error("Error al solicitar recuperacion de contraseña:", err);
+    console.error("Error al solicitar recuperación de contraseña:", err);
     return res.status(500).json({ error: "Error en el servidor" });
   }
 });
@@ -446,16 +446,16 @@ router.get("/reset-password/:token", async (req, res) => {
     const payload = await getValidResetPayload(String(req.params.token || "").trim());
 
     if (!payload) {
-      return res.status(400).json({ error: "El enlace de recuperacion no es valido o expiro." });
+      return res.status(400).json({ error: "El enlace de recuperación no es válido o expiró." });
     }
 
     return res.json({
-      message: "Token valido.",
+      message: "Token válido.",
       correo: payload.correo,
       nombre_completo: payload.nombre_completo,
     });
   } catch (err) {
-    console.error("Error al validar token de recuperacion:", err);
+    console.error("Error al validar token de recuperación:", err);
     return res.status(500).json({ error: "Error en el servidor" });
   }
 });
@@ -472,20 +472,20 @@ router.post("/reset-password", async (req, res) => {
     }
 
     if (!contrasena.trim()) {
-      return res.status(400).json({ error: "La contrasena es obligatoria." });
+      return res.status(400).json({ error: "La contraseña es obligatoria." });
     }
 
     if (!PASSWORD_REGEX.test(contrasena)) {
       return res.status(400).json({
         error:
-          "La contraseña debe tener minimo 8 caracteres, mayuscula, minuscula, numero y caracter especial.",
+          "La contraseña debe tener mínimo 8 caracteres, mayúscula, minúscula, número y carácter especial.",
       });
     }
 
     const payload = await getValidResetPayload(token);
 
     if (!payload) {
-      return res.status(400).json({ error: "El enlace de recuperacion no es valido o expiro." });
+      return res.status(400).json({ error: "El enlace de recuperación no es válido o expiró." });
     }
 
     const passwordHash = await bcrypt.hash(contrasena, 10);

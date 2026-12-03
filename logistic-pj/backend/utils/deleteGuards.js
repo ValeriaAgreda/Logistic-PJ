@@ -1,6 +1,6 @@
 const OPERACION_ABIERTA_WHERE = `
   o.estado = 1
-  AND LOWER(eo.descripcion) <> 'cerrado'
+  AND LOWER(eo.descripción) <> 'cerrado'
 `;
 
 const bloquearSiTieneOperacionAbierta = async (db, res, query, params, mensaje) => {
@@ -9,7 +9,7 @@ const bloquearSiTieneOperacionAbierta = async (db, res, query, params, mensaje) 
   if (rows.length === 0) return false;
 
   res.status(400).json({
-    error: mensaje || `No se puede eliminar porque esta ligado a la operacion abierta ${rows[0].codigo_operacion}.`,
+    error: mensaje || `No se puede eliminar porque está ligado a la operación abierta ${rows[0].codigo_operacion}.`,
   });
   return true;
 };
@@ -25,15 +25,15 @@ const porCampoOperacion = (campo, etiqueta) => async (db, res, valor) =>
        AND ${OPERACION_ABIERTA_WHERE}
      LIMIT 1`,
     [Number(valor)],
-    `No se puede eliminar ${etiqueta} porque tiene una operacion abierta ligada.`
+    `No se puede eliminar ${etiqueta} porque tiene una operación abierta ligada.`
   );
 
 const tieneOperacionAbiertaPorCliente = porCampoOperacion("id_cliente", "el cliente");
 const tieneOperacionAbiertaPorProveedor = porCampoOperacion("id_proveedor", "el proveedor");
 const tieneOperacionAbiertaPorTipoServicio = porCampoOperacion("id_tipo_servicio", "el tipo de servicio");
-const tieneOperacionAbiertaPorTipoNacionalizacion = porCampoOperacion("id_tipo_nacionalizacion", "el tipo de nacionalizacion");
+const tieneOperacionAbiertaPorTipoNacionalizacion = porCampoOperacion("id_tipo_nacionalizacion", "el tipo de nacionalización");
 const tieneOperacionAbiertaPorIncoterm = porCampoOperacion("id_incoterm", "el Incoterm");
-const tieneOperacionAbiertaPorEstadoOperacion = porCampoOperacion("id_estado_operacion", "el estado de operacion");
+const tieneOperacionAbiertaPorEstadoOperacion = porCampoOperacion("id_estado_operacion", "el estado de operación");
 
 const tieneOperacionAbiertaPorContenedor = async (db, res, idContenedor) =>
   bloquearSiTieneOperacionAbierta(
@@ -48,7 +48,7 @@ const tieneOperacionAbiertaPorContenedor = async (db, res, idContenedor) =>
        AND ${OPERACION_ABIERTA_WHERE}
      LIMIT 1`,
     [Number(idContenedor)],
-    "No se puede eliminar el contenedor porque tiene una operacion abierta ligada."
+    "No se puede eliminar el contenedor porque tiene una operación abierta ligada."
   );
 
 const tieneOperacionAbiertaPorTipoContenedor = async (db, res, idTipoContenedor) =>
@@ -66,7 +66,7 @@ const tieneOperacionAbiertaPorTipoContenedor = async (db, res, idTipoContenedor)
        AND ${OPERACION_ABIERTA_WHERE}
      LIMIT 1`,
     [Number(idTipoContenedor)],
-    "No se puede eliminar el tipo de contenedor porque tiene una operacion abierta ligada."
+    "No se puede eliminar el tipo de contenedor porque tiene una operación abierta ligada."
   );
 
 const tieneOperacionAbiertaPorTipoCosto = async (db, res, idTipoCosto) =>
@@ -84,7 +84,7 @@ const tieneOperacionAbiertaPorTipoCosto = async (db, res, idTipoCosto) =>
      WHERE ${OPERACION_ABIERTA_WHERE}
      LIMIT 1`,
     [Number(idTipoCosto), Number(idTipoCosto)],
-    "No se puede eliminar el tipo de costo porque tiene una operacion abierta ligada."
+    "No se puede eliminar el tipo de costo porque tiene una operación abierta ligada."
   );
 
 const tieneOperacionAbiertaPorMoneda = async (db, res, idMoneda) =>
@@ -102,7 +102,7 @@ const tieneOperacionAbiertaPorMoneda = async (db, res, idMoneda) =>
      WHERE ${OPERACION_ABIERTA_WHERE}
      LIMIT 1`,
     [Number(idMoneda), Number(idMoneda)],
-    "No se puede eliminar la moneda porque tiene una operacion abierta ligada."
+    "No se puede eliminar la moneda porque tiene una operación abierta ligada."
   );
 
 const tieneOperacionAbiertaPorTipoDocumento = async (db, res, idTipoDocumento) =>
@@ -118,7 +118,7 @@ const tieneOperacionAbiertaPorTipoDocumento = async (db, res, idTipoDocumento) =
        AND ${OPERACION_ABIERTA_WHERE}
      LIMIT 1`,
     [Number(idTipoDocumento)],
-    "No se puede eliminar el tipo de documento porque tiene una operacion abierta ligada."
+    "No se puede eliminar el tipo de documento porque tiene una operación abierta ligada."
   );
 
 const tieneOperacionAbiertaPorMovimiento = (tabla, idCampo, etiqueta) => async (db, res, valor) =>
@@ -134,7 +134,7 @@ const tieneOperacionAbiertaPorMovimiento = (tabla, idCampo, etiqueta) => async (
        AND ${OPERACION_ABIERTA_WHERE}
      LIMIT 1`,
     [Number(valor)],
-    `No se puede eliminar ${etiqueta} porque tiene una operacion abierta ligada.`
+    `No se puede eliminar ${etiqueta} porque tiene una operación abierta ligada.`
   );
 
 const tieneOperacionAbiertaPorCosto = tieneOperacionAbiertaPorMovimiento("costo_operacion", "id_costo", "el costo");
@@ -154,7 +154,7 @@ const tieneOperacionAbiertaPorCuentaProveedor = async (db, res, idCuenta) =>
        AND ${OPERACION_ABIERTA_WHERE}
      LIMIT 1`,
     [Number(idCuenta)],
-    "No se puede eliminar la cuenta del proveedor porque tiene una operacion abierta ligada."
+    "No se puede eliminar la cuenta del proveedor porque tiene una operación abierta ligada."
   );
 
 const tieneOperacionAbiertaPorProveedorRuta = async (db, res, idProveedor, idRuta) =>
@@ -172,7 +172,7 @@ const tieneOperacionAbiertaPorProveedorRuta = async (db, res, idProveedor, idRut
        AND ${OPERACION_ABIERTA_WHERE}
      LIMIT 1`,
     [Number(idProveedor), Number(idRuta)],
-    "No se puede eliminar la ruta del proveedor porque tiene una operacion abierta ligada."
+    "No se puede eliminar la ruta del proveedor porque tiene una operación abierta ligada."
   );
 
 const tieneOperacionAbiertaPorRuta = async (db, res, idRuta) =>
@@ -192,7 +192,7 @@ const tieneOperacionAbiertaPorRuta = async (db, res, idRuta) =>
        AND ${OPERACION_ABIERTA_WHERE}
      LIMIT 1`,
     [Number(idRuta)],
-    "No se puede eliminar la ruta porque tiene una operacion abierta ligada."
+    "No se puede eliminar la ruta porque tiene una operación abierta ligada."
   );
 
 module.exports = {

@@ -1,3 +1,4 @@
+import RequiredMark from "../components/RequiredMark";
 import React, { useEffect, useMemo, useState } from "react";
 import * as bootstrap from "bootstrap";
 
@@ -230,7 +231,7 @@ const TipoServicio = () => {
             </small>
           ) : (
             <small className="text-muted">
-              Selecciona un tipo de servicio para Editar/Eliminar
+              Selecciona un tipo de servicio para editar o eliminar
             </small>
           )}
         </div>
@@ -328,7 +329,7 @@ const TipoServicio = () => {
             </div>
             <div className="modal-body">
               <div className="mb-3">
-                <label className="form-label">Descripción</label>
+                <label className="form-label">Descripción<RequiredMark /></label>
                 <input
                   type="text"
                   className={`form-control ${
@@ -377,7 +378,7 @@ const TipoServicio = () => {
               {tipoSeleccionado && (
                 <>
                   <div className="mb-3">
-                    <label className="form-label">Descripción</label>
+                    <label className="form-label">Descripción<RequiredMark /></label>
                     <input
                       type="text"
                       className={`form-control ${

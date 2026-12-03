@@ -1,3 +1,4 @@
+import RequiredMark from "../components/RequiredMark";
 import React, { useEffect, useMemo, useState } from "react";
 import * as bootstrap from "bootstrap";
 
@@ -37,10 +38,10 @@ const SupplierAccounts = () => {
     }
 
     if (!cuenta.nro_cuenta || !cuenta.nro_cuenta.trim()) {
-      e.nro_cuenta = "El numero de cuenta es obligatorio.";
+      e.nro_cuenta = "El número de cuenta es obligatorio.";
     } else if (!NUMERO_CUENTA_REGEX.test(cuenta.nro_cuenta.trim())) {
       e.nro_cuenta =
-        "El numero de cuenta debe tener entre 5 y 34 caracteres y solo puede contener letras, numeros, espacios o guiones.";
+        "El número de cuenta debe tener entre 5 y 34 caracteres y solo puede contener letras, números, espacios o guiones.";
     }
 
     if (!cuenta.moneda || !cuenta.moneda.trim()) {
@@ -56,7 +57,7 @@ const SupplierAccounts = () => {
     }
 
     if (cuenta.observacion && cuenta.observacion.trim().length > 100) {
-      e.observacion = "La observacion no puede superar 100 caracteres.";
+      e.observacion = "La observación no puede superar 100 caracteres.";
     }
 
     return e;
@@ -109,7 +110,7 @@ const SupplierAccounts = () => {
         console.error(dataMonedas?.error || "Error al obtener monedas");
       }
     } catch (error) {
-      console.error("Error al cargar catalogos de cuentas de proveedor:", error);
+      console.error("Error al cargar catálogos de cuentas de proveedor:", error);
     }
   };
 
@@ -315,7 +316,7 @@ const SupplierAccounts = () => {
             </small>
           ) : (
             <small className="text-muted">
-              Selecciona una cuenta para Editar/Eliminar
+              Selecciona una cuenta para editar o eliminar
             </small>
           )}
         </div>
@@ -371,10 +372,10 @@ const SupplierAccounts = () => {
                 </th>
                 <th>Proveedor</th>
                 <th>Banco</th>
-                <th>Nro. Cuenta</th>
+                <th>Nro. de cuenta</th>
                 <th>Moneda</th>
                 <th>Titular</th>
-                <th>Observacion</th>
+                <th>Observación</th>
               </tr>
             </thead>
             <tbody>
@@ -425,7 +426,7 @@ const SupplierAccounts = () => {
             </div>
             <div className="modal-body">
               <div className="mb-3">
-                <label className="form-label">Proveedor</label>
+                <label className="form-label">Proveedor<RequiredMark /></label>
                 <select
                   className={`form-select ${errores.id_proveedor ? "is-invalid" : ""}`}
                   value={nuevaCuenta.id_proveedor}
@@ -450,11 +451,11 @@ const SupplierAccounts = () => {
 
               {[
                 ["banco", "Banco"],
-                ["nro_cuenta", "Numero de cuenta"],
+                ["nro_cuenta", "Número de cuenta"],
                 ["titular", "Titular"],
               ].map(([campo, label]) => (
                 <div className="mb-3" key={campo}>
-                  <label className="form-label">{label}</label>
+                  <label className="form-label">{label}<RequiredMark /></label>
                   <input
                     type="text"
                     className={`form-control ${errores[campo] ? "is-invalid" : ""}`}
@@ -473,7 +474,7 @@ const SupplierAccounts = () => {
               ))}
 
               <div className="mb-3">
-                <label className="form-label">Moneda</label>
+                <label className="form-label">Moneda<RequiredMark /></label>
                 <select
                   className={`form-select ${errores.moneda ? "is-invalid" : ""}`}
                   value={nuevaCuenta.moneda}
@@ -497,7 +498,7 @@ const SupplierAccounts = () => {
               </div>
 
               <div className="mb-3">
-                <label className="form-label">Observacion</label>
+                <label className="form-label">Observación</label>
                 <textarea
                   className={`form-control ${errores.observacion ? "is-invalid" : ""}`}
                   value={nuevaCuenta.observacion}
@@ -542,7 +543,7 @@ const SupplierAccounts = () => {
               {cuentaSeleccionada && (
                 <>
                   <div className="mb-3">
-                    <label className="form-label">Proveedor</label>
+                    <label className="form-label">Proveedor<RequiredMark /></label>
                     <select
                       className={`form-select ${errores.id_proveedor ? "is-invalid" : ""}`}
                       value={cuentaSeleccionada.id_proveedor}
@@ -567,11 +568,11 @@ const SupplierAccounts = () => {
 
                   {[
                     ["banco", "Banco"],
-                    ["nro_cuenta", "Numero de cuenta"],
+                    ["nro_cuenta", "Número de cuenta"],
                     ["titular", "Titular"],
                   ].map(([campo, label]) => (
                     <div className="mb-3" key={campo}>
-                      <label className="form-label">{label}</label>
+                      <label className="form-label">{label}<RequiredMark /></label>
                       <input
                         type="text"
                         className={`form-control ${errores[campo] ? "is-invalid" : ""}`}
@@ -590,7 +591,7 @@ const SupplierAccounts = () => {
                   ))}
 
                   <div className="mb-3">
-                    <label className="form-label">Moneda</label>
+                    <label className="form-label">Moneda<RequiredMark /></label>
                     <select
                       className={`form-select ${errores.moneda ? "is-invalid" : ""}`}
                       value={cuentaSeleccionada.moneda || ""}
@@ -614,7 +615,7 @@ const SupplierAccounts = () => {
                   </div>
 
                   <div className="mb-3">
-                    <label className="form-label">Observacion</label>
+                    <label className="form-label">Observación</label>
                     <textarea
                       className={`form-control ${errores.observacion ? "is-invalid" : ""}`}
                       value={cuentaSeleccionada.observacion || ""}
@@ -660,7 +661,7 @@ const SupplierAccounts = () => {
             <div className="modal-body">
               {cuentaAEliminar && (
                 <p>
-                  Seguro que deseas desactivar la cuenta de{" "}
+                  ¿Seguro que deseas desactivar la cuenta de{" "}
                   <strong>{cuentaAEliminar.empresa}</strong>?
                 </p>
               )}

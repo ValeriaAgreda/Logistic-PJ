@@ -43,11 +43,11 @@ const validarCliente = async (body, idClienteExcluir = null) => {
   }
 
   if (nit && !NIT_REGEX.test(nit)) {
-    errores.push("El NIT debe tener entre 5 y 12 digitos, solo numeros.");
+    errores.push("El NIT debe tener entre 5 y 12 dígitos, solo números.");
   }
 
   if (telefono && !PHONE_REGEX.test(telefono)) {
-    errores.push("El telefono debe tener 8 digitos, empezar con 6 o 7 y no puede ser negativo.");
+    errores.push("El teléfono debe tener 8 dígitos, empezar con 6 o 7 y no puede ser negativo.");
   }
 
   if (nit && NIT_REGEX.test(nit) && await existeNitActivo(nit, idClienteExcluir)) {

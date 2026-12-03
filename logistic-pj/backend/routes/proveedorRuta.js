@@ -50,7 +50,7 @@ router.post("/", async (req, res) => {
     );
 
     if (proveedores.length === 0) {
-      return res.status(400).json({ error: "El proveedor seleccionado no es valido." });
+      return res.status(400).json({ error: "El proveedor seleccionado no es válido." });
     }
 
     const [rutas] = await db.query(
@@ -61,7 +61,7 @@ router.post("/", async (req, res) => {
     );
 
     if (rutas.length === 0) {
-      return res.status(400).json({ error: "La ruta seleccionada no es valida." });
+      return res.status(400).json({ error: "La ruta seleccionada no es válida." });
     }
 
     const [duplicados] = await db.query(
@@ -122,7 +122,7 @@ router.put("/:id_proveedor/:id_ruta", async (req, res) => {
     );
 
     if (actuales.length === 0) {
-      return res.status(404).json({ error: "Relacion proveedor-ruta no encontrada." });
+      return res.status(404).json({ error: "Relación proveedor-ruta no encontrada." });
     }
 
     const [proveedores] = await db.query(
@@ -133,7 +133,7 @@ router.put("/:id_proveedor/:id_ruta", async (req, res) => {
     );
 
     if (proveedores.length === 0) {
-      return res.status(400).json({ error: "El proveedor seleccionado no es valido." });
+      return res.status(400).json({ error: "El proveedor seleccionado no es válido." });
     }
 
     const [rutas] = await db.query(
@@ -144,7 +144,7 @@ router.put("/:id_proveedor/:id_ruta", async (req, res) => {
     );
 
     if (rutas.length === 0) {
-      return res.status(400).json({ error: "La ruta seleccionada no es valida." });
+      return res.status(400).json({ error: "La ruta seleccionada no es válida." });
     }
 
     const [duplicados] = await db.query(
@@ -172,10 +172,10 @@ router.put("/:id_proveedor/:id_ruta", async (req, res) => {
     );
 
     if (result.affectedRows === 0) {
-      return res.status(404).json({ error: "Relacion proveedor-ruta no encontrada." });
+      return res.status(404).json({ error: "Relación proveedor-ruta no encontrada." });
     }
 
-    res.json({ mensaje: "Relacion proveedor-ruta actualizada correctamente." });
+    res.json({ mensaje: "Relación proveedor-ruta actualizada correctamente." });
   } catch (err) {
     console.error("Error al actualizar ruta de proveedor:", err);
     res.status(500).json({ error: "Error al actualizar ruta de proveedor" });
@@ -196,10 +196,10 @@ router.delete("/:id_proveedor/:id_ruta", async (req, res) => {
     );
 
     if (result.affectedRows === 0) {
-      return res.status(404).json({ error: "Relacion proveedor-ruta no encontrada." });
+      return res.status(404).json({ error: "Relación proveedor-ruta no encontrada." });
     }
 
-    res.json({ mensaje: "Relacion proveedor-ruta eliminada correctamente." });
+    res.json({ mensaje: "Relación proveedor-ruta eliminada correctamente." });
   } catch (err) {
     console.error("Error al eliminar ruta de proveedor:", err);
     res.status(500).json({ error: "Error al eliminar ruta de proveedor" });

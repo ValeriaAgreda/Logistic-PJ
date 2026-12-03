@@ -1,3 +1,4 @@
+import RequiredMark from "../components/RequiredMark";
 import React, { useEffect, useMemo, useState } from "react";
 import * as bootstrap from "bootstrap";
 
@@ -18,9 +19,9 @@ const Roles = () => {
     const e = {};
 
     if (!rol.descripcion || !rol.descripcion.trim()) {
-      e.descripcion = "La descripcion es obligatoria.";
+      e.descripcion = "La descripción es obligatoria.";
     } else if (rol.descripcion.trim().length > 50) {
-      e.descripcion = "La descripcion no puede superar 50 caracteres.";
+      e.descripcion = "La descripción no puede superar 50 caracteres.";
     }
 
     return e;
@@ -217,7 +218,7 @@ const Roles = () => {
             </small>
           ) : (
             <small className="text-muted">
-              Selecciona un rol para Editar/Eliminar
+              Selecciona un rol para editar o eliminar
             </small>
           )}
         </div>
@@ -244,7 +245,7 @@ const Roles = () => {
               <label className="form-label">Buscar</label>
               <input
                 className="form-control"
-                placeholder="Buscar por descripcion..."
+                placeholder="Buscar por descripción..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
@@ -271,7 +272,7 @@ const Roles = () => {
                 <th style={{ width: 48 }} className="text-center">
                   #
                 </th>
-                <th>Descripcion</th>
+                <th>Descripción</th>
               </tr>
             </thead>
             <tbody>
@@ -312,7 +313,7 @@ const Roles = () => {
             </div>
             <div className="modal-body">
               <div className="mb-3">
-                <label className="form-label">Descripcion</label>
+                <label className="form-label">Descripción<RequiredMark /></label>
                 <input
                   type="text"
                   className={`form-control ${errores.descripcion ? "is-invalid" : ""}`}
@@ -351,7 +352,7 @@ const Roles = () => {
             <div className="modal-body">
               {rolSeleccionado && (
                 <div className="mb-3">
-                  <label className="form-label">Descripcion</label>
+                  <label className="form-label">Descripción<RequiredMark /></label>
                   <input
                     type="text"
                     className={`form-control ${errores.descripcion ? "is-invalid" : ""}`}
@@ -391,7 +392,7 @@ const Roles = () => {
             <div className="modal-body">
               {rolAEliminar && (
                 <p>
-                  Seguro que deseas desactivar <strong>{rolAEliminar.descripcion}</strong>?
+                  ¿Seguro que deseas desactivar <strong>{rolAEliminar.descripcion}</strong>?
                 </p>
               )}
             </div>

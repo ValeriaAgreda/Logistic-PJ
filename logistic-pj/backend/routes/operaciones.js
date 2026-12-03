@@ -45,23 +45,23 @@ const validarOperacion = (body) => {
   const esLcl = Number(body.lcl) === 1 || body.lcl === true;
 
   if (!normalizarTexto(body.fecha_asignacion)) {
-    errores.push("La fecha de asignacion es obligatoria.");
+    errores.push("La fecha de asignación es obligatoria.");
   }
 
   if (!body.id_cliente || Number.isNaN(Number(body.id_cliente))) {
-    errores.push("Selecciona un cliente valido.");
+    errores.push("Selecciona un cliente válido.");
   }
 
   if (!body.id_proveedor || Number.isNaN(Number(body.id_proveedor))) {
-    errores.push("Selecciona un proveedor valido.");
+    errores.push("Selecciona un proveedor válido.");
   }
 
   if (!body.id_incoterm || Number.isNaN(Number(body.id_incoterm))) {
-    errores.push("Selecciona un Incoterm valido.");
+    errores.push("Selecciona un Incoterm válido.");
   }
 
   if (!body.id_tipo_servicio || Number.isNaN(Number(body.id_tipo_servicio))) {
-    errores.push("Selecciona un tipo de servicio valido.");
+    errores.push("Selecciona un tipo de servicio válido.");
   }
 
   if (!normalizarTexto(body.porducto)) {
@@ -77,26 +77,26 @@ const validarOperacion = (body) => {
   }
 
   if (esLcl && !normalizarTexto(body.cantidad)) {
-    errores.push("La cantidad es obligatoria cuando la operacion es LCL.");
+    errores.push("La cantidad es obligatoria cuando la operación es LCL.");
   }
 
   if (esLcl && normalizarDecimal(body.volumen) !== null && Number.isNaN(normalizarDecimal(body.volumen))) {
-    errores.push("El volumen debe ser numerico.");
+    errores.push("El volumen debe ser numérico.");
   }
 
   if (esLcl && normalizarDecimal(body.peso) !== null && Number.isNaN(normalizarDecimal(body.peso))) {
-    errores.push("El peso debe ser numerico.");
+    errores.push("El peso debe ser numérico.");
   }
 
   if (!body.id_tipo_nacionalizacion || Number.isNaN(Number(body.id_tipo_nacionalizacion))) {
-    errores.push("Selecciona un tipo de nacionalizacion valido.");
+    errores.push("Selecciona un tipo de nacionalización válido.");
   }
 
   if (
     !body.omitir_validacion_estado &&
     (!body.id_estado_operacion || Number.isNaN(Number(body.id_estado_operacion)))
   ) {
-    errores.push("Selecciona un estado de operacion valido.");
+    errores.push("Selecciona un estado de operación válido.");
   }
 
   if (normalizarTexto(body.etd) && normalizarTexto(body.eta) && body.eta < body.etd) {
@@ -312,8 +312,8 @@ router.get("/siguiente-codigo", async (_req, res) => {
     const codigoOperacion = await generarCodigoOperacion();
     res.json({ codigo_operacion: codigoOperacion });
   } catch (err) {
-    console.error("Error al generar siguiente codigo de operacion:", err);
-    res.status(500).json({ error: "Error al generar siguiente codigo de operacion" });
+    console.error("Error al generar siguiente código de operación:", err);
+    res.status(500).json({ error: "Error al generar siguiente código de operación" });
   }
 });
 
@@ -331,7 +331,7 @@ router.post("/", async (req, res) => {
 
     if (!idUsuarioRegistro) {
       return res.status(401).json({
-        error: "No se pudo identificar al usuario que registra la operacion.",
+        error: "No se pudo identificar al usuario que registra la operación.",
       });
     }
 
@@ -357,7 +357,7 @@ router.post("/", async (req, res) => {
 
     if (relaciones.includes(false)) {
       return res.status(400).json({
-        error: "Uno de los registros relacionados no existe o esta inactivo.",
+        error: "Uno de los registros relacionados no existe o está inactivo.",
       });
     }
 
@@ -430,13 +430,13 @@ router.post("/", async (req, res) => {
     res.status(201).json({
       id_operacion: result.insertId,
       codigo_operacion: codigoOperacion,
-      mensaje: "Operacion creada correctamente.",
+      mensaje: "Operación creada correctamente.",
     });
   } catch (err) {
     await connection.rollback();
-    console.error("Error al crear operacion:", err);
+    console.error("Error al crear operación:", err);
     res.status(500).json({
-      error: "Error al crear operacion",
+      error: "Error al crear operación",
       detalle: err.message,
     });
   } finally {
@@ -459,7 +459,7 @@ router.put("/:id_operacion", async (req, res) => {
 
     if (!idUsuarioModificacion) {
       return res.status(401).json({
-        error: "No se pudo identificar al usuario que modifica la operacion.",
+        error: "No se pudo identificar al usuario que modifica la operación.",
       });
     }
 
@@ -482,7 +482,7 @@ router.put("/:id_operacion", async (req, res) => {
 
     if (relaciones.includes(false)) {
       return res.status(400).json({
-        error: "Uno de los registros relacionados no existe o esta inactivo.",
+        error: "Uno de los registros relacionados no existe o está inactivo.",
       });
     }
 
@@ -540,7 +540,7 @@ router.put("/:id_operacion", async (req, res) => {
 
     if (result.affectedRows === 0) {
       await connection.rollback();
-      return res.status(404).json({ error: "Operacion no encontrada." });
+      return res.status(404).json({ error: "Operación no encontrada." });
     }
 
     await asegurarRutaProveedor(
@@ -570,19 +570,19 @@ router.put("/:id_operacion", async (req, res) => {
       if (contenedorOcupado) {
         await connection.rollback();
         return res.status(400).json({
-          error: `El contenedor ${contenedorOcupado.numero_contenedor} ya esta asignado a la operacion ${contenedorOcupado.codigo_operacion}.`,
+          error: `El contenedor ${contenedorOcupado.numero_contenedor} ya está asignado a la operación ${contenedorOcupado.codigo_operacion}.`,
         });
       }
     }
 
     await connection.commit();
 
-    res.json({ mensaje: "Operacion actualizada correctamente." });
+    res.json({ mensaje: "Operación actualizada correctamente." });
   } catch (err) {
     await connection.rollback();
-    console.error("Error al actualizar operacion:", err);
+    console.error("Error al actualizar operación:", err);
     res.status(500).json({
-      error: "Error al actualizar operacion",
+      error: "Error al actualizar operación",
       detalle: err.message,
     });
   } finally {
@@ -611,7 +611,7 @@ router.delete("/:id_operacion", async (req, res) => {
 
     if (result.affectedRows === 0) {
       await connection.rollback();
-      return res.status(404).json({ error: "Operacion no encontrada." });
+      return res.status(404).json({ error: "Operación no encontrada." });
     }
 
     await connection.query(
@@ -644,12 +644,12 @@ router.delete("/:id_operacion", async (req, res) => {
 
     await connection.commit();
 
-    res.json({ mensaje: "Operacion eliminada correctamente." });
+    res.json({ mensaje: "Operación eliminada correctamente." });
   } catch (err) {
     await connection.rollback();
-    console.error("Error al eliminar operacion:", err);
+    console.error("Error al eliminar operación:", err);
     res.status(500).json({
-      error: "Error al eliminar operacion",
+      error: "Error al eliminar operación",
       detalle: err.message,
     });
   } finally {

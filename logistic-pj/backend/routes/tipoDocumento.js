@@ -52,7 +52,7 @@ router.post("/", async (req, res) => {
     const { descripcion } = req.body;
 
     if (!descripcion || !String(descripcion).trim()) {
-      return res.status(400).json({ error: "La descripcion es obligatoria." });
+      return res.status(400).json({ error: "La descripción es obligatoria." });
     }
 
     const [result] = await db.query(
@@ -79,7 +79,7 @@ router.put("/:id_tipo_documento", async (req, res) => {
     const { descripcion, estado } = req.body;
 
     if (!descripcion || !String(descripcion).trim()) {
-      return res.status(400).json({ error: "La descripcion es obligatoria." });
+      return res.status(400).json({ error: "La descripción es obligatoria." });
     }
 
     const [result] = await db.query(

@@ -1,3 +1,4 @@
+import RequiredMark from "../components/RequiredMark";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import * as bootstrap from "bootstrap";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -123,9 +124,9 @@ const OperationContainerAssignments = () => {
     }
 
     if (!asignacion.id_operacion) {
-      e.id_operacion = "Selecciona una operacion.";
+      e.id_operacion = "Selecciona una operación.";
     } else if (!permiteAsignarContenedor(operacionSeleccionada)) {
-      e.id_operacion = "Solo se puede asignar contenedor a operaciones no LCL, no cerradas, con servicio Maritimo, Terrestre o Bimodal.";
+      e.id_operacion = "Solo se puede asignar contenedor a operaciones no LCL, no cerradas, con servicio marítimo, terrestre o bimodal.";
     }
 
     if (!asignacion.fecha_llegada_puerto) {
@@ -147,9 +148,9 @@ const OperationContainerAssignments = () => {
     const e = {};
 
     if (!contenedor.numero_contenedor || !contenedor.numero_contenedor.trim()) {
-      e.numero_contenedor = "El numero de contenedor es obligatorio.";
+      e.numero_contenedor = "El número de contenedor es obligatorio.";
     } else if (contenedor.numero_contenedor.trim().length > 70) {
-      e.numero_contenedor = "El numero de contenedor no puede superar 70 caracteres.";
+      e.numero_contenedor = "El número de contenedor no puede superar 70 caracteres.";
     } else {
       const numeroNormalizado = contenedor.numero_contenedor.trim().toUpperCase();
       const numeroDuplicado = contenedores.some(
@@ -157,7 +158,7 @@ const OperationContainerAssignments = () => {
       );
 
       if (numeroDuplicado) {
-        e.numero_contenedor = "Ya existe un contenedor registrado con ese numero.";
+        e.numero_contenedor = "Ya existe un contenedor registrado con ese número.";
       }
     }
 
@@ -170,7 +171,7 @@ const OperationContainerAssignments = () => {
     }
 
     if (contenedor.peso_bruto !== "" && Number.isNaN(Number(contenedor.peso_bruto))) {
-      e.peso_bruto = "El peso bruto debe ser numerico.";
+      e.peso_bruto = "El peso bruto debe ser numérico.";
     }
 
     return e;
@@ -268,8 +269,8 @@ const OperationContainerAssignments = () => {
       setNuevaAsignacion(asignacionInicial);
       setErrores({});
     } catch (error) {
-      console.error("Error al crear asignacion:", error);
-      alert(error.message || "Error al crear asignacion");
+      console.error("Error al crear asignación:", error);
+      alert(error.message || "Error al crear asignación");
     }
   };
 
@@ -298,8 +299,8 @@ const OperationContainerAssignments = () => {
       setAsignacionSeleccionada(null);
       setErrores({});
     } catch (error) {
-      console.error("Error al actualizar asignacion:", error);
-      alert(error.message || "Error al actualizar asignacion");
+      console.error("Error al actualizar asignación:", error);
+      alert(error.message || "Error al actualizar asignación");
     }
   };
 
@@ -321,8 +322,8 @@ const OperationContainerAssignments = () => {
       setAsignacionAEliminar(null);
       setSelectedId(null);
     } catch (error) {
-      console.error("Error al eliminar asignacion:", error);
-      alert(error.message || "Error al eliminar asignacion");
+      console.error("Error al eliminar asignación:", error);
+      alert(error.message || "Error al eliminar asignación");
     }
   };
 
@@ -446,7 +447,7 @@ const OperationContainerAssignments = () => {
 
   const renderSelect = (label, field, state, setState, opciones, valueKey, labelBuilder, extraAction = null) => (
     <div className="mb-3">
-      <label className="form-label">{label}</label>
+      <label className="form-label">{label}<RequiredMark /></label>
       <div className="d-flex gap-2 align-items-start">
         <select
           className={`form-select ${errores[field] ? "is-invalid" : ""}`}
@@ -487,7 +488,7 @@ const OperationContainerAssignments = () => {
 
       <div className="page-container flex-grow-1 p-4">
         <div className="d-flex justify-content-between align-items-center mb-3">
-          <h1 className="page-title m-0">Asignacion de Contenedores</h1>
+          <h1 className="page-title m-0">Asignación de Contenedores</h1>
 
           {asignacionSeleccionadaTabla ? (
             <small className="text-muted">
@@ -495,7 +496,7 @@ const OperationContainerAssignments = () => {
             </small>
           ) : (
             <small className="text-muted">
-              Selecciona una asignacion para Editar/Eliminar
+              Selecciona una asignación para editar o eliminar
             </small>
           )}
         </div>
@@ -522,7 +523,7 @@ const OperationContainerAssignments = () => {
               <label className="form-label">Buscar</label>
               <input
                 className="form-control"
-                placeholder="Operacion, contenedor o tipo..."
+                placeholder="Operación, contenedor o tipo..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
@@ -545,12 +546,12 @@ const OperationContainerAssignments = () => {
             <thead className="table-light">
               <tr>
                 <th style={{ width: 48 }} className="text-center">#</th>
-                <th>Operacion</th>
+                <th>Operación</th>
                 <th>Contenedor</th>
                 <th>Tipo</th>
                 <th>Llegada a puerto</th>
-                <th>Fecha limite</th>
-                <th>Fecha Devolucion</th>
+                <th>Fecha límite</th>
+                <th>Fecha de devolución</th>
                 <th>Registro</th>
               </tr>
             </thead>
@@ -598,12 +599,12 @@ const OperationContainerAssignments = () => {
         <div className="modal-dialog modal-dialog-centered modal-lg">
           <div className="modal-content shadow rounded-3">
             <div className="modal-header">
-              <h5 className="modal-title">Agregar asignacion</h5>
+              <h5 className="modal-title">Agregar asignación</h5>
               <button className="btn-close" data-bs-dismiss="modal" />
             </div>
             <div className="modal-body">
               {renderSelect(
-                "Operacion",
+                "Operación",
                 "id_operacion",
                 nuevaAsignacion,
                 setNuevaAsignacion,
@@ -624,7 +625,7 @@ const OperationContainerAssignments = () => {
               )}
 
               <div className="mb-3">
-                <label className="form-label">Fecha de llegada al puerto</label>
+                <label className="form-label">Fecha de llegada al puerto<RequiredMark /></label>
                 <input
                   type="date"
                   className={`form-control ${errores.fecha_llegada_puerto ? "is-invalid" : ""}`}
@@ -643,7 +644,7 @@ const OperationContainerAssignments = () => {
               </div>
 
               <div className="mb-3">
-                <label className="form-label">Fecha de devolucion limite</label>
+                <label className="form-label">Fecha de devolución límite</label>
                 <input
                   type="date"
                   className="form-control"
@@ -654,7 +655,7 @@ const OperationContainerAssignments = () => {
               </div>
 
               <div className="mb-3">
-                <label className="form-label">Fecha de devolucion</label>
+                <label className="form-label">Fecha de devolución</label>
                 <input
                   type="date"
                   className={`form-control ${errores.fecha_devolucion ? "is-invalid" : ""}`}
@@ -703,14 +704,14 @@ const OperationContainerAssignments = () => {
         <div className="modal-dialog modal-dialog-centered modal-lg">
           <div className="modal-content shadow rounded-3">
             <div className="modal-header">
-              <h5 className="modal-title">Editar asignacion</h5>
+              <h5 className="modal-title">Editar asignación</h5>
               <button className="btn-close" data-bs-dismiss="modal" />
             </div>
             <div className="modal-body">
               {asignacionSeleccionada && (
                 <>
                   {renderSelect(
-                    "Operacion",
+                    "Operación",
                     "id_operacion",
                     asignacionSeleccionada,
                     setAsignacionSeleccionada,
@@ -732,7 +733,7 @@ const OperationContainerAssignments = () => {
                   )}
 
                   <div className="mb-3">
-                    <label className="form-label">Fecha de llegada al puerto</label>
+                    <label className="form-label">Fecha de llegada al puerto<RequiredMark /></label>
                     <input
                       type="date"
                       className={`form-control ${errores.fecha_llegada_puerto ? "is-invalid" : ""}`}
@@ -751,7 +752,7 @@ const OperationContainerAssignments = () => {
                   </div>
 
                   <div className="mb-3">
-                    <label className="form-label">Fecha de devolucion limite</label>
+                    <label className="form-label">Fecha de devolución límite</label>
                     <input
                       type="date"
                       className="form-control"
@@ -762,7 +763,7 @@ const OperationContainerAssignments = () => {
                   </div>
 
                   <div className="mb-3">
-                    <label className="form-label">Fecha de devolucion</label>
+                    <label className="form-label">Fecha de devolución</label>
                     <input
                       type="date"
                       className={`form-control ${errores.fecha_devolucion ? "is-invalid" : ""}`}
@@ -845,13 +846,13 @@ const OperationContainerAssignments = () => {
         <div className="modal-dialog modal-dialog-centered">
           <div className="modal-content shadow rounded-3">
             <div className="modal-header">
-              <h5 className="modal-title">Eliminar asignacion</h5>
+              <h5 className="modal-title">Eliminar asignación</h5>
               <button className="btn-close" data-bs-dismiss="modal" />
             </div>
             <div className="modal-body">
               {asignacionAEliminar && (
                 <p>
-                  Seguro que deseas desactivar la asignacion del contenedor{" "}
+                  ¿Seguro que deseas desactivar la asignación del contenedor{" "}
                   <strong>{asignacionAEliminar.numero_contenedor}</strong>?
                 </p>
               )}

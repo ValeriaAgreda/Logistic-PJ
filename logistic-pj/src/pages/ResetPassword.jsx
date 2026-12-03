@@ -1,3 +1,4 @@
+import RequiredMark from "../components/RequiredMark";
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import "../styles/login.css";
@@ -143,7 +144,7 @@ const ResetPassword = () => {
                 {success && <div className="alert alert-success">{success}</div>}
 
                 <div className="form-group mb-3">
-                  <label>Nueva contraseña</label>
+                  <label>Nueva contraseña<RequiredMark /></label>
                   <input
                     type="password"
                     className="form-control"
@@ -154,7 +155,7 @@ const ResetPassword = () => {
                 </div>
 
                 <div className="form-group mb-2">
-                  <label>Confirmar contraseña</label>
+                  <label>Confirmar contraseña<RequiredMark /></label>
                   <input
                     type="password"
                     className="form-control"

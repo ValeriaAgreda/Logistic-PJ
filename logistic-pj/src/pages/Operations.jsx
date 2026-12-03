@@ -1,3 +1,4 @@
+import RequiredMark from "../components/RequiredMark";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import * as bootstrap from "bootstrap";
 import ContainerFormFields from "../components/ContainerFormFields";
@@ -31,7 +32,7 @@ const PHONE = /^[67]\d{7}$/;
 const SUPPLIER_PHONE = /^\+\d{8,15}$/;
 const EXTENSIONES_DOCUMENTO_PERMITIDAS = [".doc", ".docx", ".xls", ".xlsx", ".pdf", ".jpg", ".jpeg", ".png"];
 const ACCEPT_DOCUMENTOS = EXTENSIONES_DOCUMENTO_PERMITIDAS.join(",");
-const MENSAJE_ARCHIVO_INVALIDO = "Solo se permiten archivos Word, Excel, PDF o imagenes.";
+const MENSAJE_ARCHIVO_INVALIDO = "Solo se permiten archivos Word, Excel, PDF o imágenes.";
 const quickIcons = {
   client: "pi pi-users",
   supplier: "pi pi-briefcase",
@@ -112,7 +113,7 @@ const obtenerEtiquetasDocumentoTransporte = (operacion, servicios = []) => {
 
   if (tipo === "aereo") {
     return {
-      madre: "AWBL (Air Way Bill)",
+      madre: "AWB (Air Waybill)",
       hijo: "",
       mostrarHijo: false,
     };
@@ -341,17 +342,17 @@ const Operations = () => {
     if (!text(v.origen)) e.origen = "Origen obligatorio.";
     if (!text(v.destino)) e.destino = "Destino obligatorio.";
     if (esLcl && !text(v.cantidad)) e.cantidad = "Cantidad obligatoria.";
-    if (esLcl && text(v.volumen) && Number.isNaN(Number(v.volumen))) e.volumen = "Volumen invalido.";
-    if (esLcl && text(v.peso) && Number.isNaN(Number(v.peso))) e.peso = "Peso invalido.";
+    if (esLcl && text(v.volumen) && Number.isNaN(Number(v.volumen))) e.volumen = "Volumen inválido.";
+    if (esLcl && text(v.peso) && Number.isNaN(Number(v.peso))) e.peso = "Peso inválido.";
     if (!v.id_tipo_nacionalizacion) e.id_tipo_nacionalizacion = "Selecciona un tipo.";
     if (!v.omitir_validacion_estado && !v.id_estado_operacion) {
       e.id_estado_operacion = "Selecciona un estado.";
     }
     if (v.fecha_asignacion && v.etd && v.etd < v.fecha_asignacion) {
-      e.etd = "La fecha de salida ETD no puede ser anterior a la fecha de asignacion.";
+      e.etd = "La fecha de salida ETD no puede ser anterior a la fecha de asignación.";
     }
     if (v.fecha_asignacion && v.eta && v.eta < v.fecha_asignacion) {
-      e.eta = "La fecha de llegada ETA no puede ser anterior a la fecha de asignacion.";
+      e.eta = "La fecha de llegada ETA no puede ser anterior a la fecha de asignación.";
     }
     if (v.etd && v.eta && v.eta < v.etd) {
       e.eta = "La fecha de llegada ETA no puede ser anterior a la fecha de salida ETD.";
@@ -362,17 +363,17 @@ const Operations = () => {
     const e = {};
     const nit = String(v.nit || "").trim();
 
-    if (!text(v.razon_social)) e.razon_social = "Razon social obligatoria.";
+    if (!text(v.razon_social)) e.razon_social = "Razón social obligatoria.";
     if (!NIT.test(nit)) {
-      e.nit = "El NIT debe tener entre 5 y 12 digitos, solo numeros.";
+      e.nit = "El NIT debe tener entre 5 y 12 dígitos, solo números.";
     } else if (
       clients.some((client) => String(client.nit || "").trim() === nit)
     ) {
       e.nit = "Ya existe un cliente registrado con ese NIT.";
     }
     if (!text(v.contacto)) e.contacto = "Contacto obligatorio.";
-    if (String(v.telefono || "").trim() && !PHONE.test(String(v.telefono).trim())) e.telefono = "Telefono invalido.";
-    if (String(v.correo || "").trim() && !EMAIL.test(String(v.correo).trim())) e.correo = "Correo invalido.";
+    if (String(v.telefono || "").trim() && !PHONE.test(String(v.telefono).trim())) e.telefono = "Teléfono inválido.";
+    if (String(v.correo || "").trim() && !EMAIL.test(String(v.correo).trim())) e.correo = "Correo inválido.";
     return e;
   };
   const validateSupplier = (v) => {
@@ -381,42 +382,42 @@ const Operations = () => {
 
     if (!text(v.empresa)) e.empresa = "Empresa obligatoria.";
     if (!NIT.test(nit)) {
-      e.nit = "El NIT debe tener entre 5 y 12 digitos, solo numeros.";
+      e.nit = "El NIT debe tener entre 5 y 12 dígitos, solo números.";
     } else if (
       suppliers.some((supplier) => String(supplier.nit || "").trim() === nit)
     ) {
       e.nit = "Ya existe un proveedor registrado con ese NIT.";
     }
     if (!text(v.contacto)) e.contacto = "Contacto obligatorio.";
-    if (!SUPPLIER_PHONE.test(String(v.telefono).trim())) e.telefono = "Incluye codigo de pais. Ej: +59171234567.";
-    if (!EMAIL.test(String(v.correo).trim())) e.correo = "Correo invalido.";
-    if (!text(v.direccion)) e.direccion = "Direccion obligatoria.";
+    if (!SUPPLIER_PHONE.test(String(v.telefono).trim())) e.telefono = "Incluye código de país. Ej: +59171234567.";
+    if (!EMAIL.test(String(v.correo).trim())) e.correo = "Correo inválido.";
+    if (!text(v.direccion)) e.direccion = "Dirección obligatoria.";
     if (!text(v.lugar_origen)) e.lugar_origen = "Lugar de origen obligatorio.";
     if (!v.id_tipo_servicio) e.id_tipo_servicio = "Selecciona un tipo de servicio.";
     return e;
   };
   const validateItem = (v) => {
     const e = {};
-    if (!text(v.descripcion)) e.descripcion = "Descripcion obligatoria.";
+    if (!text(v.descripcion)) e.descripcion = "Descripción obligatoria.";
     return e;
   };
   const validateQuickContainer = (contenedor) => {
     const e = {};
     if (!text(contenedor.numero_contenedor)) {
-      e.numero_contenedor = "El numero de contenedor es obligatorio.";
+      e.numero_contenedor = "El número de contenedor es obligatorio.";
     } else if (text(contenedor.numero_contenedor).length > 70) {
-      e.numero_contenedor = "El numero de contenedor no puede superar 70 caracteres.";
+      e.numero_contenedor = "El número de contenedor no puede superar 70 caracteres.";
     } else {
       const numeroNormalizado = text(contenedor.numero_contenedor).toUpperCase();
       const duplicado = containers.some(
         (item) => text(item.numero_contenedor).toUpperCase() === numeroNormalizado
       );
-      if (duplicado) e.numero_contenedor = "Ya existe un contenedor registrado con ese numero.";
+      if (duplicado) e.numero_contenedor = "Ya existe un contenedor registrado con ese número.";
     }
 
     if (!contenedor.id_tipo_contenedor) e.id_tipo_contenedor = "Selecciona el tipo de contenedor.";
     if (text(contenedor.naviera).length > 50) e.naviera = "La naviera no puede superar 50 caracteres.";
-    if (contenedor.peso_bruto !== "" && Number.isNaN(Number(contenedor.peso_bruto))) e.peso_bruto = "El peso bruto debe ser numerico.";
+    if (contenedor.peso_bruto !== "" && Number.isNaN(Number(contenedor.peso_bruto))) e.peso_bruto = "El peso bruto debe ser numérico.";
     return e;
   };
   const obtenerOperacionAsignacion = (assignment = assignmentForm) => {
@@ -431,18 +432,18 @@ const Operations = () => {
     const operacion = obtenerOperacionAsignacion(v);
     if (!v.id_contenedor) e.id_contenedor = "Selecciona un contenedor.";
     if (!v.id_operacion && assignmentContext !== "new" && assignmentContext !== "edit-pending") {
-      e.id_operacion = "Selecciona una operacion.";
+      e.id_operacion = "Selecciona una operación.";
     }
     if (!permiteAsignarContenedor(operacion, services, statuses)) {
-      e.id_operacion = "Solo se puede asignar contenedor a operaciones no LCL, no cerradas, con servicio Maritimo, Terrestre o Bimodal.";
+      e.id_operacion = "Solo se puede asignar contenedor a operaciones no LCL, no cerradas, con servicio marítimo, terrestre o bimodal.";
     }
     if (!etaOperacion(operacion)) {
-      e.fecha_llegada_puerto = "Completa la ETA de la operacion para asignar un contenedor.";
+      e.fecha_llegada_puerto = "Completa la ETA de la operación para asignar un contenedor.";
     } else if (!v.fecha_llegada_puerto) {
       e.fecha_llegada_puerto = "Fecha de llegada al puerto obligatoria.";
     }
     if (v.fecha_devolucion && v.fecha_devolucion < v.fecha_llegada_puerto) {
-      e.fecha_devolucion = "La fecha de devolucion no puede ser menor a la fecha de llegada al puerto.";
+      e.fecha_devolucion = "La fecha de devolución no puede ser menor a la fecha de llegada al puerto.";
     }
     const yaPendiente = pendingContainerAssignments.some(
       (assignment) =>
@@ -450,17 +451,17 @@ const Operations = () => {
         (!v.tempId || assignment.tempId !== v.tempId)
     );
     if (yaPendiente) {
-      e.id_contenedor = "Ese contenedor ya esta agregado a esta operacion.";
+      e.id_contenedor = "Ese contenedor ya está agregado a esta operación.";
     }
     return e;
   };
   const validateMovimiento = (v) => {
     const e = {};
-    if (!v.id_operacion) e.id_operacion = "Selecciona una operacion.";
+    if (!v.id_operacion) e.id_operacion = "Selecciona una operación.";
     if (!v.id_tipo_costo) e.id_tipo_costo = "Selecciona un tipo de costo.";
     if (!v.id_moneda) e.id_moneda = "Selecciona una moneda.";
     if (v.monto === "" || Number.isNaN(Number(v.monto)) || Number(v.monto) < 0) {
-      e.monto = "Ingresa un monto valido.";
+      e.monto = "Ingresa un monto válido.";
     }
     const errorTipoCambio = validarTipoCambio(v, monedas);
     if (errorTipoCambio) e.tipo_cambio = errorTipoCambio;
@@ -503,7 +504,7 @@ const Operations = () => {
     );
 
     if (!e.id_tipo_costo && costoExistente) {
-      e.id_tipo_costo = "Ya existe un costo con ese tipo de costo para esta operacion.";
+      e.id_tipo_costo = "Ya existe un costo con ese tipo de costo para esta operación.";
     }
 
     const ventaExistente = ventasBase.find(
@@ -542,7 +543,7 @@ const Operations = () => {
     );
 
     if (!e.id_tipo_costo && ventaExistente) {
-      e.id_tipo_costo = "Ya existe una venta con ese tipo de costo para esta operacion.";
+      e.id_tipo_costo = "Ya existe una venta con ese tipo de costo para esta operación.";
     }
 
     const costoExistente = costosBase.find(
@@ -564,14 +565,14 @@ const Operations = () => {
   const validateDocumento = (v, isPending = false) => {
     const e = {};
     if (!v.id_tipo_documento) e.id_tipo_documento = "Selecciona un tipo de documento.";
-    if (!isPending && !v.id_operacion) e.id_operacion = "Selecciona una operacion.";
-    if (!text(v.numero_documento)) e.numero_documento = "El numero de documento es obligatorio.";
-    else if (text(v.numero_documento).length > 50) e.numero_documento = "El numero de documento no puede superar 50 caracteres.";
+    if (!isPending && !v.id_operacion) e.id_operacion = "Selecciona una operación.";
+    if (!text(v.numero_documento)) e.numero_documento = "El número de documento es obligatorio.";
+    else if (text(v.numero_documento).length > 50) e.numero_documento = "El número de documento no puede superar 50 caracteres.";
     if (!v.fecha_documento) e.fecha_documento = "La fecha del documento es obligatoria.";
     if (!text(v.ruta_documento) && !v.archivo_base64) e.ruta_documento = "Selecciona un archivo.";
     if (v.archivo_nombre && !esArchivoPermitido(v.archivo_nombre)) e.ruta_documento = MENSAJE_ARCHIVO_INVALIDO;
-    if (!text(v.descripcion)) e.descripcion = "La descripcion es obligatoria.";
-    else if (text(v.descripcion).length > 50) e.descripcion = "La descripcion no puede superar 50 caracteres.";
+    if (!text(v.descripcion)) e.descripcion = "La descripción es obligatoria.";
+    else if (text(v.descripcion).length > 50) e.descripcion = "La descripción no puede superar 50 caracteres.";
     return e;
   };
 
@@ -652,7 +653,7 @@ const Operations = () => {
     const codigoEstimado = calcularSiguienteCodigo(rows);
     setNextCode(codigoEstimado);
     loadNextCode().catch((error) => {
-      console.error("Error al obtener siguiente codigo:", error);
+      console.error("Error al obtener siguiente código:", error);
       setNextCode(codigoEstimado);
     });
     modal("addOperationModal");
@@ -945,7 +946,7 @@ const Operations = () => {
         setAssignmentMode("create");
         setAssignmentErrors({});
       } catch (error) {
-        alert(error.message || "Error al actualizar asignacion");
+        alert(error.message || "Error al actualizar asignación");
       } finally {
         setSavingAssignment(false);
       }
@@ -1300,9 +1301,9 @@ const Operations = () => {
   const saveQuickIncoterm = async () => {
     const descripcion = text(quickIncoterm.descripcion);
     const e = {};
-    if (!descripcion) e.descripcion = "La descripcion es obligatoria.";
-    else if (descripcion.length > 50) e.descripcion = "La descripcion no puede superar 50 caracteres.";
-    else if (!/^[A-Za-z]+$/.test(descripcion)) e.descripcion = "La descripcion solo puede contener letras.";
+    if (!descripcion) e.descripcion = "La descripción es obligatoria.";
+    else if (descripcion.length > 50) e.descripcion = "La descripción no puede superar 50 caracteres.";
+    else if (!/^[A-Za-z]+$/.test(descripcion)) e.descripcion = "La descripción solo puede contener letras.";
     if (Object.keys(e).length) return setQuickErrors(e);
     try {
       const data = await request(`${API}/incoterms`, {
@@ -1385,12 +1386,12 @@ const Operations = () => {
     }
   };
 
-  const field = (state, setter, name, label, type = "text", errs = errors) => {
+  const field = (state, setter, name, label, type = "text", errs = errors, required = false) => {
     const isNit = name === "nit";
 
     return (
       <div className="mb-3">
-        <label className="form-label">{label}</label>
+        <label className="form-label">{label}{required && <RequiredMark />}</label>
         <input
           type={isNit ? "tel" : type}
           className={`form-control ${errs[name] ? "is-invalid" : ""}`}
@@ -1438,7 +1439,7 @@ const Operations = () => {
   );
   const selectField = (state, setter, name, label, list, idKey, textKey, quickType, errs = errors) => (
     <div className="mb-3">
-      <label className="form-label">{label}</label>
+      <label className="form-label">{label}<RequiredMark /></label>
       <div className="d-flex gap-2 align-items-start">
         <select className={`form-select ${errs[name] ? "is-invalid" : ""}`} value={state[name] || ""} onChange={(e) => setter({ ...state, [name]: e.target.value })}>
           <option value="">Seleccionar</option>
@@ -1453,7 +1454,7 @@ const Operations = () => {
   );
   const selectSimple = (state, setter, name, label, list, idKey, textKey, errs) => (
     <div className="mb-3">
-      <label className="form-label">{label}</label>
+      <label className="form-label">{label}<RequiredMark /></label>
       <select className={`form-select ${errs[name] ? "is-invalid" : ""}`} value={state[name] || ""} onChange={(e) => setter({ ...state, [name]: e.target.value })}>
         <option value="">Seleccionar</option>
         {list.map((item) => <option key={item[idKey]} value={item[idKey]}>{item[textKey]}</option>)}
@@ -1467,7 +1468,7 @@ const Operations = () => {
     return (
       <>
         <div className="mb-3">
-          <label className="form-label">Operacion</label>
+          <label className="form-label">Operación</label>
           <input className="form-control" value={operacion?.codigo_operacion || selected?.codigo_operacion || nextCode || ""} readOnly disabled />
           {errs.id_operacion ? <div className="invalid-feedback d-block">{errs.id_operacion}</div> : null}
         </div>
@@ -1475,7 +1476,7 @@ const Operations = () => {
         {selectSimple(state, setter, "id_moneda", "Moneda", monedas, "id_moneda", "descripcion", errs)}
         {monedaSeleccionadaEsDolar(state.id_moneda, monedas) ? (
           <div className="mb-3">
-            <label className="form-label">Tipo de cambio (Bs por USD)</label>
+            <label className="form-label">Tipo de cambio (Bs por USD)<RequiredMark /></label>
             <input
               type="number"
               min="0.0001"
@@ -1490,8 +1491,8 @@ const Operations = () => {
             ) : null}
           </div>
         ) : null}
-        {field(state, setter, "monto", "Monto", "number", errs)}
-        {textareaField(state, setter, "observacion", "Observacion", errs)}
+        {field(state, setter, "monto", "Monto", "number", errs, true)}
+        {textareaField(state, setter, "observacion", "Observación", errs)}
       </>
     );
   };
@@ -1519,20 +1520,20 @@ const Operations = () => {
     return (
       <>
         <div className="mb-3">
-          <label className="form-label">Operacion</label>
+          <label className="form-label">Operación</label>
           <input className="form-control" value={operacion?.codigo_operacion || selected?.codigo_operacion || nextCode || ""} readOnly disabled />
           {errs.id_operacion ? <div className="invalid-feedback d-block">{errs.id_operacion}</div> : null}
         </div>
         {selectSimple(state, setter, "id_tipo_documento", "Tipo de documento", tiposDocumento, "id_tipo_documento", "descripcion", errs)}
-        {field(state, setter, "numero_documento", "Numero de documento", "text", errs)}
-        {field(state, setter, "fecha_documento", "Fecha del documento", "date", errs)}
+        {field(state, setter, "numero_documento", "Número de documento", "text", errs, true)}
+        {field(state, setter, "fecha_documento", "Fecha del documento", "date", errs, true)}
         <div className="mb-3">
-          <label className="form-label">{state.id_documento ? "Reemplazar archivo" : "Archivo"}</label>
+          <label className="form-label">{state.id_documento ? "Reemplazar archivo" : "Archivo"}{(!state.id_documento || !state.ruta_documento?.trim()) && <RequiredMark />}</label>
           <input key={documentFileInputKey} type="file" accept={ACCEPT_DOCUMENTOS} className={`form-control ${errs.ruta_documento ? "is-invalid" : ""}`} onChange={(e) => seleccionarArchivoDocumento(e.target.files?.[0])} />
           {errs.ruta_documento ? <div className="invalid-feedback">{errs.ruta_documento}</div> : null}
         </div>
         {renderDocumentoActual(state)}
-        {field(state, setter, "descripcion", "Descripcion", "text", errs)}
+        {field(state, setter, "descripcion", "Descripción", "text", errs, true)}
       </>
     );
   };
@@ -1556,7 +1557,7 @@ const Operations = () => {
       await request(`${API}/operacion-contenedor/${idAsignacion}`, { method: "DELETE" });
       await loadAll();
     } catch (error) {
-      alert(error.message || "Error al eliminar asignacion");
+      alert(error.message || "Error al eliminar asignación");
     }
   };
   const pendingContainerAssignmentsTable = () => {
@@ -1571,9 +1572,9 @@ const Operations = () => {
               <th>Contenedor</th>
               <th>Tipo</th>
               <th>Naviera</th>
-              <th>Llegada puerto</th>
-              <th>Devolucion limite</th>
-              <th>Devolucion</th>
+              <th>Llegada al puerto</th>
+              <th>Devolución límite</th>
+              <th>Devolución</th>
               <th style={{ width: 150 }} className="text-center">Acciones</th>
             </tr>
           </thead>
@@ -1624,9 +1625,9 @@ const Operations = () => {
               <th>Contenedor</th>
               <th>Tipo</th>
               <th>Naviera</th>
-              <th>Llegada puerto</th>
-              <th>Devolucion limite</th>
-              <th>Devolucion</th>
+              <th>Llegada al puerto</th>
+              <th>Devolución límite</th>
+              <th>Devolución</th>
               <th style={{ width: 150 }} className="text-center">Acciones</th>
             </tr>
           </thead>
@@ -1681,7 +1682,7 @@ const Operations = () => {
               <th>Monto</th>
               <th>Tipo de cambio</th>
               <th>Monto en Bs</th>
-              <th>Observacion</th>
+              <th>Observación</th>
               <th style={{ width: 150 }} className="text-center">Acciones</th>
             </tr>
           </thead>
@@ -1729,10 +1730,10 @@ const Operations = () => {
             <tr>
               <th style={{ width: 48 }} className="text-center">#</th>
               <th>Tipo</th>
-              <th>Numero</th>
+              <th>Número</th>
               <th>Fecha</th>
               <th>Nombre</th>
-              <th>Descripcion</th>
+              <th>Descripción</th>
               <th style={{ width: 150 }} className="text-center">Acciones</th>
             </tr>
           </thead>
@@ -1841,9 +1842,9 @@ const Operations = () => {
               <th className="text-center">Contenedor</th>
               <th className="text-center">Tipo</th>
               <th className="text-center">Naviera</th>
-              <th className="text-center">Llegada puerto</th>
-              <th className="text-center">Devolucion limite</th>
-              <th className="text-center">Devolucion</th>
+              <th className="text-center">Llegada al puerto</th>
+              <th className="text-center">Devolución límite</th>
+              <th className="text-center">Devolución</th>
           </tr>
         </thead>
         <tbody>
@@ -1881,7 +1882,7 @@ const Operations = () => {
               <th className="text-center">Monto</th>
               <th className="text-center">Tipo de cambio</th>
               <th className="text-center">Monto en Bs</th>
-              <th className="text-center">Observacion</th>
+              <th className="text-center">Observación</th>
             </tr>
           </thead>
           <tbody>
@@ -1925,10 +1926,10 @@ const Operations = () => {
             <tr>
               <th style={{ width: 48 }} className="text-center">#</th>
               <th className="text-center">Tipo</th>
-              <th className="text-center">Numero</th>
+              <th className="text-center">Número</th>
               <th className="text-center">Fecha</th>
               <th className="text-center">Nombre</th>
-              <th className="text-center">Descripcion</th>
+              <th className="text-center">Descripción</th>
             </tr>
           </thead>
           <tbody>
@@ -1969,17 +1970,17 @@ const Operations = () => {
 
     return (
       <div>
-        <h6 className="mb-2 text-center">Datos de la operacion</h6>
+        <h6 className="mb-2 text-center">Datos de la operación</h6>
         <div className="row g-2">
-          {infoField("Codigo", operation.codigo_operacion)}
-          {infoField("Fecha de asignacion", fmtDate(operation.fecha_asignacion))}
+          {infoField("Código", operation.codigo_operacion)}
+          {infoField("Fecha de asignación", fmtDate(operation.fecha_asignacion))}
           {infoField("Cliente", operation.cliente)}
           {infoField("Proveedor", operation.proveedor)}
           {infoField("Tipo de servicio", operation.tipo_servicio)}
           {infoField("Producto", operation.porducto)}
           {infoField("Origen", operation.origen)}
           {infoField("Destino", operation.destino)}
-          {infoField("LCL", isLcl ? "Si" : "No")}
+          {infoField("LCL", isLcl ? "Sí" : "No")}
           {isLcl ? infoField("Cantidad", operation.cantidad) : null}
           {isLcl ? infoField("Volumen", operation.volumen) : null}
           {isLcl ? infoField("Peso", operation.peso) : null}
@@ -1987,7 +1988,7 @@ const Operations = () => {
           {infoField("Nro. hijo", operation.nro_hijo)}
           {infoField("ETD", fmtDate(operation.etd))}
           {infoField("ETA", fmtDate(operation.eta))}
-          {infoField("Nacionalizacion", operation.tipo_nacionalizacion)}
+          {infoField("Nacionalización", operation.tipo_nacionalizacion)}
           {infoField("Incoterm", operation.incoterm)}
           {infoField("Estado", operation.estado_operacion)}
           <div className="col-12">
@@ -2056,11 +2057,11 @@ const Operations = () => {
         </select>
         {state.id_proveedor && routes.length === 0 ? (
           <small className="text-muted">
-            Este proveedor aun no tiene rutas registradas. Al guardar, se creara la ruta ingresada.
+            Este proveedor aún no tiene rutas registradas. Al guardar, se creará la ruta ingresada.
           </small>
         ) : (
           <small className="text-muted">
-            Si escribes un origen y destino distinto, se guardara como nueva ruta del proveedor.
+            Si escribes un origen y destino distinto, se guardará como nueva ruta del proveedor.
           </small>
         )}
       </div>
@@ -2085,13 +2086,13 @@ const Operations = () => {
     <form><div className="row g-3">
       <div className="col-md-6">
         <div className="mb-3">
-          <label className="form-label">Codigo de operacion</label>
+          <label className="form-label">Código de operación</label>
           <input className="form-control" value={state.id_operacion ? state.codigo_operacion || "" : nextCode} readOnly disabled />
         </div>
       </div>
       <div className="col-md-6">
         <div className="mb-3">
-          <label className="form-label">Fecha de asignacion</label>
+          <label className="form-label">Fecha de asignación</label>
           <input
             type="date"
             className={`form-control ${errors.fecha_asignacion ? "is-invalid" : ""}`}
@@ -2108,28 +2109,28 @@ const Operations = () => {
       <div className="col-md-6">{selectField(state, setter, "id_proveedor", "Proveedor", suppliers, "id_proveedor", "empresa", "supplier")}</div>
       <div className="col-md-6">{selectField(state, setter, "id_incoterm", "Incoterm", incoterms, "id_incoterm", "descripcion", "incoterm")}</div>
       <div className="col-12">{supplierRouteField(state, setter)}</div>
-      <div className="col-md-6">{field(state, setter, "origen", "Origen")}</div>
-      <div className="col-md-6">{field(state, setter, "destino", "Destino")}</div>
+      <div className="col-md-6">{field(state, setter, "origen", "Origen", "text", errors, true)}</div>
+      <div className="col-md-6">{field(state, setter, "destino", "Destino", "text", errors, true)}</div>
       <div className="col-md-6">
         <div className="mb-3">
-          <label className="form-label">Tipo de servicio</label>
+          <label className="form-label">Tipo de servicio<RequiredMark /></label>
           <div className="d-flex gap-2 align-items-start">
             <select className={`form-select ${errors.id_tipo_servicio ? "is-invalid" : ""}`} value={state.id_tipo_servicio || ""} onChange={(e) => actualizarServicio(e.target.value)}>
               <option value="">Seleccionar</option>
               {services.map((item) => <option key={item.id_tipo_servicio} value={item.id_tipo_servicio}>{item.descripcion}</option>)}
             </select>
-            <button type="button" className="btn btn-outline-primary quick-add-button" onClick={() => openQuick("service")} title="Crear Tipo de servicio" aria-label="Crear Tipo de servicio">
+            <button type="button" className="btn btn-outline-primary quick-add-button" onClick={() => openQuick("service")} title="Crear tipo de servicio" aria-label="Crear tipo de servicio">
               <i className={quickIcons.service} aria-hidden="true" />
             </button>
           </div>
           {errors.id_tipo_servicio ? <div className="invalid-feedback d-block">{errors.id_tipo_servicio}</div> : null}
         </div>
       </div>
-      <div className="col-md-6">{field(state, setter, "porducto", "Producto")}</div>
+      <div className="col-md-6">{field(state, setter, "porducto", "Producto", "text", errors, true)}</div>
       <div className="col-12">{checkboxField(state, setter, "lcl", "LCL (Less than Container Load)")}</div>
       {(Number(state.lcl) === 1 || state.lcl === true) ? (
         <>
-          <div className="col-md-4">{field(state, setter, "cantidad", "Cantidad")}</div>
+          <div className="col-md-4">{field(state, setter, "cantidad", "Cantidad", "text", errors, true)}</div>
           <div className="col-md-4">{field(state, setter, "volumen", "Volumen", "number")}</div>
           <div className="col-md-4">{field(state, setter, "peso", "Peso", "number")}</div>
         </>
@@ -2141,15 +2142,15 @@ const Operations = () => {
       <div className="col-12">{textareaField(state, setter, "observacion", "Observaciones")}</div>
       <div className="col-md-4">{field(state, setter, "etd", "ETD (fecha de salida)", "date")}</div>
       <div className="col-md-4">{field(state, setter, "eta", "ETA (fecha de llegada)", "date")}</div>
-      <div className="col-md-4">{selectField(state, setter, "id_tipo_nacionalizacion", "Tipo de nacionalizacion", nationalizations, "id_tipo_nacionalizacion", "descripcion", "nationalization")}</div>
+      <div className="col-md-4">{selectField(state, setter, "id_tipo_nacionalizacion", "Tipo de nacionalización", nationalizations, "id_tipo_nacionalizacion", "descripcion", "nationalization")}</div>
       <div className="col-12">
         {isNew ? (
           <div className="mb-3">
-            <label className="form-label">Estado de operacion</label>
+            <label className="form-label">Estado de operación</label>
             <input className="form-control" value={estadoAsignado?.descripcion || "Asignado"} readOnly disabled />
           </div>
         ) : (
-          selectField(state, setter, "id_estado_operacion", "Estado de operacion", statuses, "id_estado_operacion", "descripcion", "status")
+          selectField(state, setter, "id_estado_operacion", "Estado de operación", statuses, "id_estado_operacion", "descripcion", "status")
         )}
       </div>
       {!(Number(state.lcl) === 1 || state.lcl === true) && permiteAsignarContenedor(state, services, statuses) ? (
@@ -2162,7 +2163,7 @@ const Operations = () => {
             Asignar contenedor
           </button>
           {assignmentContext === "new" && pendingContainerAssignments.length > 0 && !state.id_operacion ? (
-            <small className="text-muted ms-2">Los contenedores se asignaran al guardar la operacion.</small>
+            <small className="text-muted ms-2">Los contenedores se asignarán al guardar la operación.</small>
           ) : null}
           {!state.id_operacion ? (
             pendingContainerAssignmentsTable()
@@ -2176,7 +2177,7 @@ const Operations = () => {
       ) : null}
       {!(Number(state.lcl) === 1 || state.lcl === true) && !permiteAsignarContenedor(state, services, statuses) ? (
         <div className="col-12">
-          <small className="text-muted">La asignacion de contenedores solo aplica para servicios Maritimo o Terrestre.</small>
+          <small className="text-muted">La asignación de contenedores solo aplica para servicios marítimos, terrestres o bimodales.</small>
         </div>
       ) : null}
       {operationMovementsSection(state)}
@@ -2190,20 +2191,20 @@ const Operations = () => {
       <div className="page-container flex-grow-1 p-4">
         <div className="d-flex justify-content-between align-items-center mb-3">
           <h1 className="page-title m-0">Gestión de Operaciones</h1>
-          <small className="text-muted">{selected ? <>Seleccionado: <strong>{selected.codigo_operacion}</strong></> : "Selecciona una operacion para Editar o Eliminar"}</small>
+          <small className="text-muted">{selected ? <>Seleccionado: <strong>{selected.codigo_operacion}</strong></> : "Selecciona una operación para editarla o eliminarla"}</small>
         </div>
-        <div className="ui-card mb-3"><div className="d-flex flex-wrap gap-2"><button className="btn btn-orange" type="button" onClick={openNew}>Nuevo</button><button className="btn btn-primary" type="button" onClick={() => openEdit(selected)} disabled={!selected}>Editar</button><button className="btn btn-danger" type="button" onClick={() => openDelete(selected)} disabled={!selected}>Eliminar</button><button className="btn btn-info-operation" type="button" onClick={openInfoForSelected} disabled={!selected}>Informacion</button><button className="btn btn-costs" type="button" onClick={openCostForSelected} disabled={!selected}>Costos</button><button className="btn btn-sales" type="button" onClick={openSaleForSelected} disabled={!selected}>Ventas</button><button className="btn btn-documents" type="button" onClick={openDocumentsForSelected} disabled={!selected}>Documentos</button></div></div>
-        <div className="ui-card mb-3"><div className="row g-2 align-items-end"><div className="col-md-9"><label className="form-label">Buscar</label><input className="form-control" placeholder="Codigo, cliente, proveedor, Incoterm, servicio, producto, origen, destino..." value={search} onChange={(e) => setSearch(e.target.value)} /></div><div className="col-md-3 d-flex gap-2"><button className="btn btn-secondary w-100" type="button" onClick={() => setSearch("")}>Limpiar</button></div></div></div>
-        <div className="table-responsive ui-card"><table className="table table-hover table-bordered align-middle m-0"><thead className="table-light"><tr><th style={{ width: 48 }} className="text-center">#</th><th>Codigo</th><th>Fecha de asignación</th><th>Cliente</th><th>Proveedor</th><th>Incoterm</th><th>Servicio</th><th>Producto</th><th>Origen</th><th>Destino</th><th>LCL</th><th>Cantidad</th><th>Volumen</th><th>Peso</th><th>Nro. madre</th><th>Nro. hijo</th><th>Observaciones</th><th>ETD</th><th>ETA</th><th>Nacionalización</th><th>Estado</th><th>Registro</th></tr></thead><tbody>{filtered.map((r, i) => <tr key={r.id_operacion} className={r.id_operacion === selectedId ? "row-selected" : ""} onClick={() => setSelectedId(r.id_operacion)} style={{ cursor: "pointer" }}><td className="text-center">{i + 1}</td><td>{r.codigo_operacion}</td><td>{fmtDate(r.fecha_asignacion)}</td><td>{r.cliente}</td><td>{r.proveedor}</td><td>{r.incoterm}</td><td>{r.tipo_servicio}</td><td>{r.porducto}</td><td>{r.origen}</td><td>{r.destino}</td><td>{Number(r.lcl) === 1 ? "Si" : "No"}</td><td>{r.cantidad || "-"}</td><td>{r.volumen ?? "-"}</td><td>{r.peso ?? "-"}</td><td>{r.nro_madre || "-"}</td><td>{r.nro_hijo || "-"}</td><td>{r.observacion || "-"}</td><td>{fmtDate(r.etd)}</td><td>{fmtDate(r.eta)}</td><td>{r.tipo_nacionalizacion}</td><td>{r.estado_operacion}</td><td>{fmtDateTime(r.fecha_registro)}</td></tr>)}{filtered.length === 0 ? <tr><td colSpan={22} className="text-center py-4 text-muted">No hay operaciones activas con los filtros actuales.</td></tr> : null}</tbody></table></div>
+        <div className="ui-card mb-3"><div className="d-flex flex-wrap gap-2"><button className="btn btn-orange" type="button" onClick={openNew}>Nuevo</button><button className="btn btn-primary" type="button" onClick={() => openEdit(selected)} disabled={!selected}>Editar</button><button className="btn btn-danger" type="button" onClick={() => openDelete(selected)} disabled={!selected}>Eliminar</button><button className="btn btn-info-operation" type="button" onClick={openInfoForSelected} disabled={!selected}>Información</button><button className="btn btn-costs" type="button" onClick={openCostForSelected} disabled={!selected}>Costos</button><button className="btn btn-sales" type="button" onClick={openSaleForSelected} disabled={!selected}>Ventas</button><button className="btn btn-documents" type="button" onClick={openDocumentsForSelected} disabled={!selected}>Documentos</button></div></div>
+        <div className="ui-card mb-3"><div className="row g-2 align-items-end"><div className="col-md-9"><label className="form-label">Buscar</label><input className="form-control" placeholder="Código, cliente, proveedor, Incoterm, servicio, producto, origen, destino..." value={search} onChange={(e) => setSearch(e.target.value)} /></div><div className="col-md-3 d-flex gap-2"><button className="btn btn-secondary w-100" type="button" onClick={() => setSearch("")}>Limpiar</button></div></div></div>
+        <div className="table-responsive ui-card"><table className="table table-hover table-bordered align-middle m-0"><thead className="table-light"><tr><th style={{ width: 48 }} className="text-center">#</th><th>Código</th><th>Fecha de asignación</th><th>Cliente</th><th>Proveedor</th><th>Incoterm</th><th>Servicio</th><th>Producto</th><th>Origen</th><th>Destino</th><th>LCL</th><th>Cantidad</th><th>Volumen</th><th>Peso</th><th>Nro. madre</th><th>Nro. hijo</th><th>Observaciones</th><th>ETD</th><th>ETA</th><th>Nacionalización</th><th>Estado</th><th>Registro</th></tr></thead><tbody>{filtered.map((r, i) => <tr key={r.id_operacion} className={r.id_operacion === selectedId ? "row-selected" : ""} onClick={() => setSelectedId(r.id_operacion)} style={{ cursor: "pointer" }}><td className="text-center">{i + 1}</td><td>{r.codigo_operacion}</td><td>{fmtDate(r.fecha_asignacion)}</td><td>{r.cliente}</td><td>{r.proveedor}</td><td>{r.incoterm}</td><td>{r.tipo_servicio}</td><td>{r.porducto}</td><td>{r.origen}</td><td>{r.destino}</td><td>{Number(r.lcl) === 1 ? "Sí" : "No"}</td><td>{r.cantidad || "-"}</td><td>{r.volumen ?? "-"}</td><td>{r.peso ?? "-"}</td><td>{r.nro_madre || "-"}</td><td>{r.nro_hijo || "-"}</td><td>{r.observacion || "-"}</td><td>{fmtDate(r.etd)}</td><td>{fmtDate(r.eta)}</td><td>{r.tipo_nacionalizacion}</td><td>{r.estado_operacion}</td><td>{fmtDateTime(r.fecha_registro)}</td></tr>)}{filtered.length === 0 ? <tr><td colSpan={22} className="text-center py-4 text-muted">No hay operaciones activas con los filtros actuales.</td></tr> : null}</tbody></table></div>
       </div>
 
-      <div className="modal fade" id="addOperationModal" tabIndex="-1" aria-hidden="true"><div className="modal-dialog modal-dialog-centered modal-xl"><div className="modal-content shadow rounded-3"><div className="modal-header"><h5 className="modal-title">Nueva operacion</h5><button className="btn-close" data-bs-dismiss="modal" /></div><div className="modal-body">{opForm(form, setForm, { isNew: true })}</div><div className="modal-footer"><button type="button" className="btn btn-secondary" data-bs-dismiss="modal" disabled={savingOperation}>Cancelar</button><button type="button" className="btn btn-success" onClick={saveNew} disabled={savingOperation}>{savingOperation ? "Guardando..." : "Guardar"}</button></div></div></div></div>
-      <div className="modal fade" id="editOperationModal" tabIndex="-1" aria-hidden="true"><div className="modal-dialog modal-dialog-centered modal-xl"><div className="modal-content shadow rounded-3"><div className="modal-header"><h5 className="modal-title">Editar operacion</h5><button className="btn-close" data-bs-dismiss="modal" /></div><div className="modal-body">{editForm ? opForm(editForm, setEditForm) : null}</div><div className="modal-footer"><button type="button" className="btn btn-secondary" data-bs-dismiss="modal" disabled={savingOperation}>Cancelar</button><button type="button" className="btn btn-primary" onClick={saveEdit} disabled={savingOperation}>{savingOperation ? "Guardando..." : "Guardar cambios"}</button></div></div></div></div>
-      <div className="modal fade" id="operationInfoModal" tabIndex="-1" aria-hidden="true"><div className="modal-dialog modal-dialog-centered modal-xl"><div className="modal-content shadow rounded-3"><div className="modal-header"><h5 className="modal-title">Informacion de operacion {selected?.codigo_operacion || ""}</h5><button className="btn-close" data-bs-dismiss="modal" /></div><div className="modal-body">{operationInfoSection(selected)}</div><div className="modal-footer"><button className="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button></div></div></div></div>
+      <div className="modal fade" id="addOperationModal" tabIndex="-1" aria-hidden="true"><div className="modal-dialog modal-dialog-centered modal-xl"><div className="modal-content shadow rounded-3"><div className="modal-header"><h5 className="modal-title">Nueva operación</h5><button className="btn-close" data-bs-dismiss="modal" /></div><div className="modal-body">{opForm(form, setForm, { isNew: true })}</div><div className="modal-footer"><button type="button" className="btn btn-secondary" data-bs-dismiss="modal" disabled={savingOperation}>Cancelar</button><button type="button" className="btn btn-success" onClick={saveNew} disabled={savingOperation}>{savingOperation ? "Guardando..." : "Guardar"}</button></div></div></div></div>
+      <div className="modal fade" id="editOperationModal" tabIndex="-1" aria-hidden="true"><div className="modal-dialog modal-dialog-centered modal-xl"><div className="modal-content shadow rounded-3"><div className="modal-header"><h5 className="modal-title">Editar operación</h5><button className="btn-close" data-bs-dismiss="modal" /></div><div className="modal-body">{editForm ? opForm(editForm, setEditForm) : null}</div><div className="modal-footer"><button type="button" className="btn btn-secondary" data-bs-dismiss="modal" disabled={savingOperation}>Cancelar</button><button type="button" className="btn btn-primary" onClick={saveEdit} disabled={savingOperation}>{savingOperation ? "Guardando..." : "Guardar cambios"}</button></div></div></div></div>
+      <div className="modal fade" id="operationInfoModal" tabIndex="-1" aria-hidden="true"><div className="modal-dialog modal-dialog-centered modal-xl"><div className="modal-content shadow rounded-3"><div className="modal-header"><h5 className="modal-title">Información de operación {selected?.codigo_operacion || ""}</h5><button className="btn-close" data-bs-dismiss="modal" /></div><div className="modal-body">{operationInfoSection(selected)}</div><div className="modal-footer"><button className="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button></div></div></div></div>
       <div className="modal fade" id="assignContainerModal" tabIndex="-1" aria-hidden="true"><div className="modal-dialog modal-dialog-centered modal-lg"><div className="modal-content shadow rounded-3"><div className="modal-header"><h5 className="modal-title">Asignar contenedor</h5><button className="btn-close" data-bs-dismiss="modal" /></div><div className="modal-body">
         {assignmentErrors.id_operacion ? <div className="alert alert-warning py-2">{assignmentErrors.id_operacion}</div> : null}
         <div className="mb-3">
-          <label className="form-label">Contenedor</label>
+          <label className="form-label">Contenedor<RequiredMark /></label>
           <div className="d-flex gap-2 align-items-start">
             <select className={`form-select ${assignmentErrors.id_contenedor ? "is-invalid" : ""}`} value={assignmentForm.id_contenedor} onChange={(e) => setAssignmentForm({ ...assignmentForm, id_contenedor: e.target.value })}>
               <option value="">Seleccionar</option>
@@ -2228,11 +2229,11 @@ const Operations = () => {
           {assignmentErrors.fecha_llegada_puerto ? <div className="invalid-feedback d-block">{assignmentErrors.fecha_llegada_puerto}</div> : null}
         </div>
         <div className="mb-3">
-          <label className="form-label">Fecha de devolucion limite</label>
+          <label className="form-label">Fecha de devolución límite</label>
           <input type="date" className="form-control" value={calcularFechaLimite(assignmentForm.fecha_llegada_puerto)} readOnly disabled />
         </div>
         <div className="mb-3">
-          <label className="form-label">Fecha de devolucion</label>
+          <label className="form-label">Fecha de devolución</label>
           <input type="date" className={`form-control ${assignmentErrors.fecha_devolucion ? "is-invalid" : ""}`} value={assignmentForm.fecha_devolucion} onChange={(e) => setAssignmentForm({ ...assignmentForm, fecha_devolucion: e.target.value })} />
           {assignmentErrors.fecha_devolucion ? <div className="invalid-feedback">{assignmentErrors.fecha_devolucion}</div> : null}
           {mensajeDemora(
@@ -2247,21 +2248,21 @@ const Operations = () => {
             </small>
           ) : null}
         </div>
-      </div><div className="modal-footer"><button type="button" className="btn btn-secondary" data-bs-dismiss="modal" disabled={savingAssignment}>Cancelar</button><button type="button" className="btn btn-success" onClick={saveAssignment} disabled={savingAssignment}>{savingAssignment ? "Guardando..." : assignmentMode === "create" ? (assignmentContext === "new" || assignmentContext === "edit-pending" ? "Aceptar" : "Guardar asignacion") : "Guardar cambios"}</button></div></div></div></div>
-      <div className="modal fade" id="operationMovementsModal" tabIndex="-1" aria-hidden="true"><div className="modal-dialog modal-dialog-centered modal-xl"><div className="modal-content shadow rounded-3"><div className="modal-header"><h5 className="modal-title">{movementView === "costs" ? "Costos" : "Ventas"} de operacion {selected?.codigo_operacion || ""}</h5><button className="btn-close" data-bs-dismiss="modal" /></div><div className="modal-body">{selected && movementView === "costs" ? movementTable("Costos asociados", "Nuevo costo", costsByOperation(selected.id_operacion), () => openCostForOperation(selected), editOperationCost, deleteOperationCost, "id_costo") : null}{selected && movementView === "sales" ? movementTable("Ventas asociadas", "Nueva venta", salesByOperation(selected.id_operacion), () => openSaleForOperation(selected), editOperationSale, deleteOperationSale, "id_venta") : null}</div><div className="modal-footer"><button className="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button></div></div></div></div>
-      <div className="modal fade" id="operationDocumentsModal" tabIndex="-1" aria-hidden="true"><div className="modal-dialog modal-dialog-centered modal-xl"><div className="modal-content shadow rounded-3"><div className="modal-header"><h5 className="modal-title">Documentos de operacion {selected?.codigo_operacion || ""}</h5><button className="btn-close" data-bs-dismiss="modal" /></div><div className="modal-body">{selected ? documentTable("Documentos asociados", documentsByOperation(selected.id_operacion), () => openDocumentForOperation(selected), editOperationDocument, deleteOperationDocument, "id_documento") : null}</div><div className="modal-footer"><button className="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button></div></div></div></div>
+      </div><div className="modal-footer"><button type="button" className="btn btn-secondary" data-bs-dismiss="modal" disabled={savingAssignment}>Cancelar</button><button type="button" className="btn btn-success" onClick={saveAssignment} disabled={savingAssignment}>{savingAssignment ? "Guardando..." : assignmentMode === "create" ? (assignmentContext === "new" || assignmentContext === "edit-pending" ? "Aceptar" : "Guardar asignación") : "Guardar cambios"}</button></div></div></div></div>
+      <div className="modal fade" id="operationMovementsModal" tabIndex="-1" aria-hidden="true"><div className="modal-dialog modal-dialog-centered modal-xl"><div className="modal-content shadow rounded-3"><div className="modal-header"><h5 className="modal-title">{movementView === "costs" ? "Costos" : "Ventas"} de operación {selected?.codigo_operacion || ""}</h5><button className="btn-close" data-bs-dismiss="modal" /></div><div className="modal-body">{selected && movementView === "costs" ? movementTable("Costos asociados", "Nuevo costo", costsByOperation(selected.id_operacion), () => openCostForOperation(selected), editOperationCost, deleteOperationCost, "id_costo") : null}{selected && movementView === "sales" ? movementTable("Ventas asociadas", "Nueva venta", salesByOperation(selected.id_operacion), () => openSaleForOperation(selected), editOperationSale, deleteOperationSale, "id_venta") : null}</div><div className="modal-footer"><button className="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button></div></div></div></div>
+      <div className="modal fade" id="operationDocumentsModal" tabIndex="-1" aria-hidden="true"><div className="modal-dialog modal-dialog-centered modal-xl"><div className="modal-content shadow rounded-3"><div className="modal-header"><h5 className="modal-title">Documentos de operación {selected?.codigo_operacion || ""}</h5><button className="btn-close" data-bs-dismiss="modal" /></div><div className="modal-body">{selected ? documentTable("Documentos asociados", documentsByOperation(selected.id_operacion), () => openDocumentForOperation(selected), editOperationDocument, deleteOperationDocument, "id_documento") : null}</div><div className="modal-footer"><button className="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button></div></div></div></div>
       <div className="modal fade" id="addCostFromOperationModal" tabIndex="-1" aria-hidden="true"><div className="modal-dialog modal-dialog-centered modal-lg"><div className="modal-content shadow rounded-3"><div className="modal-header"><h5 className="modal-title">{costMode === "edit" ? "Editar costo" : "Agregar costo"}</h5><button className="btn-close" data-bs-dismiss="modal" /></div><div className="modal-body">{movimientoForm(costForm, setCostForm, costErrors)}</div><div className="modal-footer"><button className="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button><button className="btn btn-success" onClick={saveCostFromOperation}>{costMode === "edit" ? "Guardar cambios" : "Guardar"}</button></div></div></div></div>
       <div className="modal fade" id="addSaleFromOperationModal" tabIndex="-1" aria-hidden="true"><div className="modal-dialog modal-dialog-centered modal-lg"><div className="modal-content shadow rounded-3"><div className="modal-header"><h5 className="modal-title">{saleMode === "edit" ? "Editar venta" : "Agregar venta"}</h5><button className="btn-close" data-bs-dismiss="modal" /></div><div className="modal-body">{movimientoForm(saleForm, setSaleForm, saleErrors)}</div><div className="modal-footer"><button className="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button><button className="btn btn-success" onClick={saveSaleFromOperation}>{saleMode === "edit" ? "Guardar cambios" : "Guardar"}</button></div></div></div></div>
       <div className="modal fade" id="addDocumentFromOperationModal" tabIndex="-1" aria-hidden="true"><div className="modal-dialog modal-dialog-centered modal-lg"><div className="modal-content shadow rounded-3"><div className="modal-header"><h5 className="modal-title">{documentMode === "edit" || documentMode === "edit-pending" ? "Editar documento" : "Agregar documento"}</h5><button className="btn-close" data-bs-dismiss="modal" /></div><div className="modal-body">{documentoFormView(documentForm, setDocumentForm, documentErrors)}</div><div className="modal-footer"><button className="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button><button className={documentMode === "edit" || documentMode === "edit-pending" ? "btn btn-primary" : "btn btn-success"} onClick={saveDocumentFromOperation}>{documentMode === "edit" || documentMode === "edit-pending" ? "Guardar cambios" : "Guardar"}</button></div></div></div></div>
       <div className="modal fade" id="quickContainerFromOperationModal" tabIndex="-1" aria-hidden="true"><div className="modal-dialog modal-dialog-centered modal-lg"><div className="modal-content shadow rounded-3"><div className="modal-header"><h5 className="modal-title">Crear contenedor</h5><button className="btn-close" data-bs-dismiss="modal" /></div><div className="modal-body"><ContainerFormFields contenedor={quickContainer} setContenedor={setQuickContainer} errores={quickContainerErrors} tiposContenedor={containerTypes} onCreateTipoContenedor={openQuickContainerType} /></div><div className="modal-footer"><button type="button" className="btn btn-secondary" data-bs-dismiss="modal" disabled={savingQuickContainer}>Cancelar</button><button type="button" className="btn btn-success" onClick={saveQuickContainer} disabled={savingQuickContainer}>{savingQuickContainer ? "Guardando..." : "Guardar"}</button></div></div></div></div>
-      <div className="modal fade" id="quickContainerTypeFromOperationModal" tabIndex="-1" aria-hidden="true"><div className="modal-dialog modal-dialog-centered"><div className="modal-content shadow rounded-3"><div className="modal-header"><h5 className="modal-title">Nuevo tipo de contenedor</h5><button className="btn-close" data-bs-dismiss="modal" /></div><div className="modal-body">{field(quickContainerType, setQuickContainerType, "descripcion", "Descripcion", "text", quickErrors)}</div><div className="modal-footer"><button className="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button><button className="btn btn-success" onClick={saveQuickContainerType}>Guardar</button></div></div></div></div>
-      <div className="modal fade" id="deleteOperationModal" tabIndex="-1" aria-hidden="true"><div className="modal-dialog modal-dialog-centered"><div className="modal-content shadow rounded-3"><div className="modal-header"><h5 className="modal-title">Eliminar operacion</h5><button className="btn-close" data-bs-dismiss="modal" /></div><div className="modal-body">{toDelete ? <p>Seguro que deseas desactivar la operacion <strong>{toDelete.codigo_operacion}</strong>?</p> : null}</div><div className="modal-footer"><button className="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button><button className="btn btn-danger" onClick={remove}>Eliminar</button></div></div></div></div>
-      <div className="modal fade" id="quickClientModal" tabIndex="-1" aria-hidden="true"><div className="modal-dialog modal-dialog-centered modal-lg"><div className="modal-content shadow rounded-3"><div className="modal-header"><h5 className="modal-title">Crear cliente rapido</h5><button className="btn-close" data-bs-dismiss="modal" /></div><div className="modal-body">{field(quickClient, setQuickClient, "razon_social", "Razon social", "text", quickErrors)}{field(quickClient, setQuickClient, "nit", "NIT", "text", quickErrors)}{field(quickClient, setQuickClient, "contacto", "Contacto", "text", quickErrors)}{field(quickClient, setQuickClient, "telefono", "Telefono", "text", quickErrors)}{field(quickClient, setQuickClient, "correo", "Correo", "email", quickErrors)}{field(quickClient, setQuickClient, "direccion", "Direccion", "text", quickErrors)}<div className="mb-3"><label className="form-label">Observacion</label><textarea className="form-control" rows="3" value={quickClient.observacion} onChange={(e) => setQuickClient({ ...quickClient, observacion: e.target.value })} /></div></div><div className="modal-footer"><button className="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button><button className="btn btn-success" onClick={saveQuickClient}>Guardar</button></div></div></div></div>
-      <div className="modal fade" id="quickServiceModal" tabIndex="-1" aria-hidden="true"><div className="modal-dialog modal-dialog-centered"><div className="modal-content shadow rounded-3"><div className="modal-header"><h5 className="modal-title">Crear tipo de servicio rapido</h5><button className="btn-close" data-bs-dismiss="modal" /></div><div className="modal-body">{field(quickService, setQuickService, "descripcion", "Descripcion", "text", quickErrors)}</div><div className="modal-footer"><button className="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button><button className="btn btn-success" onClick={() => saveQuickService()}>Guardar</button></div></div></div></div>
-      <div className="modal fade" id="quickSupplierModal" tabIndex="-1" aria-hidden="true"><div className="modal-dialog modal-dialog-centered modal-lg"><div className="modal-content shadow rounded-3"><div className="modal-header"><h5 className="modal-title">Crear proveedor rapido</h5><button className="btn-close" data-bs-dismiss="modal" /></div><div className="modal-body">{field(quickSupplier, setQuickSupplier, "empresa", "Empresa", "text", quickErrors)}{field(quickSupplier, setQuickSupplier, "nit", "NIT", "text", quickErrors)}{field(quickSupplier, setQuickSupplier, "contacto", "Contacto", "text", quickErrors)}{field(quickSupplier, setQuickSupplier, "telefono", "Telefono internacional", "tel", quickErrors)}{field(quickSupplier, setQuickSupplier, "correo", "Correo", "email", quickErrors)}{field(quickSupplier, setQuickSupplier, "direccion", "Direccion", "text", quickErrors)}{field(quickSupplier, setQuickSupplier, "lugar_origen", "Lugar de origen", "text", quickErrors)}{selectField(quickSupplier, setQuickSupplier, "id_tipo_servicio", "Tipo de servicio", services, "id_tipo_servicio", "descripcion", "service-supplier", quickErrors)}</div><div className="modal-footer"><button className="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button><button className="btn btn-success" onClick={saveQuickSupplier}>Guardar</button></div></div></div></div>
-      <div className="modal fade" id="quickIncotermModal" tabIndex="-1" aria-hidden="true"><div className="modal-dialog modal-dialog-centered"><div className="modal-content shadow rounded-3"><div className="modal-header"><h5 className="modal-title">Crear Incoterm rapido</h5><button className="btn-close" data-bs-dismiss="modal" /></div><div className="modal-body">{field(quickIncoterm, setQuickIncoterm, "descripcion", "Descripcion", "text", quickErrors)}</div><div className="modal-footer"><button className="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button><button className="btn btn-success" onClick={saveQuickIncoterm}>Guardar</button></div></div></div></div>
-      <div className="modal fade" id="quickNationalizationModal" tabIndex="-1" aria-hidden="true"><div className="modal-dialog modal-dialog-centered"><div className="modal-content shadow rounded-3"><div className="modal-header"><h5 className="modal-title">Crear tipo de nacionalizacion rapido</h5><button className="btn-close" data-bs-dismiss="modal" /></div><div className="modal-body">{field(quickNationalization, setQuickNationalization, "descripcion", "Descripcion", "text", quickErrors)}</div><div className="modal-footer"><button className="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button><button className="btn btn-success" onClick={saveQuickNationalization}>Guardar</button></div></div></div></div>
-      <div className="modal fade" id="quickStatusModal" tabIndex="-1" aria-hidden="true"><div className="modal-dialog modal-dialog-centered"><div className="modal-content shadow rounded-3"><div className="modal-header"><h5 className="modal-title">Crear estado de operacion rapido</h5><button className="btn-close" data-bs-dismiss="modal" /></div><div className="modal-body">{field(quickStatus, setQuickStatus, "descripcion", "Descripcion", "text", quickErrors)}</div><div className="modal-footer"><button className="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button><button className="btn btn-success" onClick={saveQuickStatus}>Guardar</button></div></div></div></div>
+      <div className="modal fade" id="quickContainerTypeFromOperationModal" tabIndex="-1" aria-hidden="true"><div className="modal-dialog modal-dialog-centered"><div className="modal-content shadow rounded-3"><div className="modal-header"><h5 className="modal-title">Nuevo tipo de contenedor</h5><button className="btn-close" data-bs-dismiss="modal" /></div><div className="modal-body">{field(quickContainerType, setQuickContainerType, "descripcion", "Descripción", "text", quickErrors, true)}</div><div className="modal-footer"><button className="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button><button className="btn btn-success" onClick={saveQuickContainerType}>Guardar</button></div></div></div></div>
+      <div className="modal fade" id="deleteOperationModal" tabIndex="-1" aria-hidden="true"><div className="modal-dialog modal-dialog-centered"><div className="modal-content shadow rounded-3"><div className="modal-header"><h5 className="modal-title">Eliminar operación</h5><button className="btn-close" data-bs-dismiss="modal" /></div><div className="modal-body">{toDelete ? <p>¿Seguro que deseas desactivar la operación <strong>{toDelete.codigo_operacion}</strong>?</p> : null}</div><div className="modal-footer"><button className="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button><button className="btn btn-danger" onClick={remove}>Eliminar</button></div></div></div></div>
+      <div className="modal fade" id="quickClientModal" tabIndex="-1" aria-hidden="true"><div className="modal-dialog modal-dialog-centered modal-lg"><div className="modal-content shadow rounded-3"><div className="modal-header"><h5 className="modal-title">Crear cliente rápido</h5><button className="btn-close" data-bs-dismiss="modal" /></div><div className="modal-body">{field(quickClient, setQuickClient, "razon_social", "Razón social", "text", quickErrors, true)}{field(quickClient, setQuickClient, "nit", "NIT", "text", quickErrors, true)}{field(quickClient, setQuickClient, "contacto", "Contacto", "text", quickErrors, true)}{field(quickClient, setQuickClient, "telefono", "Teléfono", "text", quickErrors)}{field(quickClient, setQuickClient, "correo", "Correo", "email", quickErrors)}{field(quickClient, setQuickClient, "direccion", "Dirección", "text", quickErrors)}<div className="mb-3"><label className="form-label">Observación</label><textarea className="form-control" rows="3" value={quickClient.observacion} onChange={(e) => setQuickClient({ ...quickClient, observacion: e.target.value })} /></div></div><div className="modal-footer"><button className="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button><button className="btn btn-success" onClick={saveQuickClient}>Guardar</button></div></div></div></div>
+      <div className="modal fade" id="quickServiceModal" tabIndex="-1" aria-hidden="true"><div className="modal-dialog modal-dialog-centered"><div className="modal-content shadow rounded-3"><div className="modal-header"><h5 className="modal-title">Crear tipo de servicio rápido</h5><button className="btn-close" data-bs-dismiss="modal" /></div><div className="modal-body">{field(quickService, setQuickService, "descripcion", "Descripción", "text", quickErrors, true)}</div><div className="modal-footer"><button className="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button><button className="btn btn-success" onClick={() => saveQuickService()}>Guardar</button></div></div></div></div>
+      <div className="modal fade" id="quickSupplierModal" tabIndex="-1" aria-hidden="true"><div className="modal-dialog modal-dialog-centered modal-lg"><div className="modal-content shadow rounded-3"><div className="modal-header"><h5 className="modal-title">Crear proveedor rápido</h5><button className="btn-close" data-bs-dismiss="modal" /></div><div className="modal-body">{field(quickSupplier, setQuickSupplier, "empresa", "Empresa", "text", quickErrors, true)}{field(quickSupplier, setQuickSupplier, "nit", "NIT", "text", quickErrors, true)}{field(quickSupplier, setQuickSupplier, "contacto", "Contacto", "text", quickErrors, true)}{field(quickSupplier, setQuickSupplier, "telefono", "Teléfono internacional", "tel", quickErrors, true)}{field(quickSupplier, setQuickSupplier, "correo", "Correo", "email", quickErrors, true)}{field(quickSupplier, setQuickSupplier, "direccion", "Dirección", "text", quickErrors, true)}{field(quickSupplier, setQuickSupplier, "lugar_origen", "Lugar de origen", "text", quickErrors, true)}{selectField(quickSupplier, setQuickSupplier, "id_tipo_servicio", "Tipo de servicio", services, "id_tipo_servicio", "descripcion", "service-supplier", quickErrors)}</div><div className="modal-footer"><button className="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button><button className="btn btn-success" onClick={saveQuickSupplier}>Guardar</button></div></div></div></div>
+      <div className="modal fade" id="quickIncotermModal" tabIndex="-1" aria-hidden="true"><div className="modal-dialog modal-dialog-centered"><div className="modal-content shadow rounded-3"><div className="modal-header"><h5 className="modal-title">Crear Incoterm rápido</h5><button className="btn-close" data-bs-dismiss="modal" /></div><div className="modal-body">{field(quickIncoterm, setQuickIncoterm, "descripcion", "Descripción", "text", quickErrors, true)}</div><div className="modal-footer"><button className="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button><button className="btn btn-success" onClick={saveQuickIncoterm}>Guardar</button></div></div></div></div>
+      <div className="modal fade" id="quickNationalizationModal" tabIndex="-1" aria-hidden="true"><div className="modal-dialog modal-dialog-centered"><div className="modal-content shadow rounded-3"><div className="modal-header"><h5 className="modal-title">Crear tipo de nacionalización rápido</h5><button className="btn-close" data-bs-dismiss="modal" /></div><div className="modal-body">{field(quickNationalization, setQuickNationalization, "descripcion", "Descripción", "text", quickErrors, true)}</div><div className="modal-footer"><button className="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button><button className="btn btn-success" onClick={saveQuickNationalization}>Guardar</button></div></div></div></div>
+      <div className="modal fade" id="quickStatusModal" tabIndex="-1" aria-hidden="true"><div className="modal-dialog modal-dialog-centered"><div className="modal-content shadow rounded-3"><div className="modal-header"><h5 className="modal-title">Crear estado de operación rápido</h5><button className="btn-close" data-bs-dismiss="modal" /></div><div className="modal-body">{field(quickStatus, setQuickStatus, "descripcion", "Descripción", "text", quickErrors, true)}</div><div className="modal-footer"><button className="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button><button className="btn btn-success" onClick={saveQuickStatus}>Guardar</button></div></div></div></div>
     </>
   );
 };

@@ -1,3 +1,4 @@
+import RequiredMark from "../components/RequiredMark";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import * as bootstrap from "bootstrap";
 
@@ -17,11 +18,11 @@ const Incoterms = () => {
     const e = {};
     const descripcion = String(registro?.descripcion || "").trim();
     if (!descripcion) {
-      e.descripcion = "La descripcion es obligatoria.";
+      e.descripcion = "La descripción es obligatoria.";
     } else if (descripcion.length > 50) {
-      e.descripcion = "La descripcion no puede superar 50 caracteres.";
+      e.descripcion = "La descripción no puede superar 50 caracteres.";
     } else if (!/^[A-Za-z]+$/.test(descripcion)) {
-      e.descripcion = "La descripcion solo puede contener letras.";
+      e.descripcion = "La descripción solo puede contener letras.";
     }
     return e;
   };
@@ -138,7 +139,7 @@ const Incoterms = () => {
 
   const campoDescripcion = (state, setter) => (
     <div className="mb-3">
-      <label className="form-label">Descripcion</label>
+      <label className="form-label">Descripción<RequiredMark /></label>
       <input
         type="text"
         maxLength={50}
@@ -162,12 +163,12 @@ const Incoterms = () => {
     <>
       <div className="page-container flex-grow-1 p-4">
         <div className="d-flex justify-content-between align-items-center mb-3">
-          <h1 className="page-title m-0">Gestion de Incoterms</h1>
+          <h1 className="page-title m-0">Gestión de Incoterms</h1>
           <small className="text-muted">
             {seleccionadoTabla ? (
               <>Seleccionado: <strong>{seleccionadoTabla.descripcion}</strong></>
             ) : (
-              "Selecciona un Incoterm para Editar/Eliminar"
+              "Selecciona un Incoterm para editar o eliminar"
             )}
           </small>
         </div>
@@ -202,7 +203,7 @@ const Incoterms = () => {
               <label className="form-label">Buscar</label>
               <input
                 className="form-control"
-                placeholder="Buscar por descripcion..."
+                placeholder="Buscar por descripción..."
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
               />
@@ -224,7 +225,7 @@ const Incoterms = () => {
             <thead className="table-light">
               <tr>
                 <th style={{ width: 48 }} className="text-center">#</th>
-                <th>Descripcion</th>
+                <th>Descripción</th>
               </tr>
             </thead>
             <tbody>

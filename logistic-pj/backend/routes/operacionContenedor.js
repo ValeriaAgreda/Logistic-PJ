@@ -42,11 +42,11 @@ const validarAsignacion = (body) => {
   const errores = [];
 
   if (!body.id_contenedor || Number.isNaN(Number(body.id_contenedor))) {
-    errores.push("Selecciona un contenedor valido.");
+    errores.push("Selecciona un contenedor válido.");
   }
 
   if (!body.id_operacion || Number.isNaN(Number(body.id_operacion))) {
-    errores.push("Selecciona una operacion valida.");
+    errores.push("Selecciona una operación válida.");
   }
 
   return errores;
@@ -173,7 +173,7 @@ router.post("/", async (req, res) => {
 
     if (!idUsuarioRegistro) {
       return res.status(401).json({
-        error: "No se pudo identificar al usuario que registra la asignacion.",
+        error: "No se pudo identificar al usuario que registra la asignación.",
       });
     }
 
@@ -184,19 +184,19 @@ router.post("/", async (req, res) => {
 
     if (relaciones.includes(false)) {
       return res.status(400).json({
-        error: "El contenedor o la operacion no existen o estan inactivos.",
+        error: "El contenedor o la operación no existen o están inactivos.",
       });
     }
 
     if (!(await validarOperacionPermiteContenedor(req.body.id_operacion))) {
       return res.status(400).json({
-        error: "Solo se puede asignar contenedor a operaciones no LCL, no cerradas, con servicio Maritimo, Terrestre o Bimodal.",
+        error: "Solo se puede asignar contenedor a operaciones no LCL, no cerradas, con servicio marítimo, terrestre o bimodal.",
       });
     }
 
     if (!(await validarContenedorDisponible(req.body.id_contenedor))) {
       return res.status(400).json({
-        error: "Ese contenedor ya esta asignado a una operacion que no esta cerrada.",
+        error: "Ese contenedor ya está asignado a una operación que no está cerrada.",
       });
     }
 
@@ -204,13 +204,13 @@ router.post("/", async (req, res) => {
 
     if (!fechaLlegadaPuerto) {
       return res.status(400).json({
-        error: "La operacion debe tener ETA para asignar un contenedor.",
+        error: "La operación debe tener ETA para asignar un contenedor.",
       });
     }
 
     if (req.body.fecha_devolucion && req.body.fecha_devolucion < fechaLlegadaPuerto) {
       return res.status(400).json({
-        error: "La fecha de devolucion no puede ser menor a la ETA de la operacion.",
+        error: "La fecha de devolución no puede ser menor a la ETA de la operación.",
       });
     }
 
@@ -239,12 +239,12 @@ router.post("/", async (req, res) => {
 
     res.status(201).json({
       id_asignacion: result.insertId,
-      mensaje: "Asignacion registrada correctamente.",
+      mensaje: "Asignación registrada correctamente.",
     });
   } catch (error) {
-    console.error("Error al crear asignacion de contenedor:", error);
+    console.error("Error al crear asignación de contenedor:", error);
     res.status(500).json({
-      error: "Error al crear asignacion de contenedor",
+      error: "Error al crear asignación de contenedor",
       detalle: error.message,
     });
   }
@@ -266,19 +266,19 @@ router.put("/:id_asignacion", async (req, res) => {
 
     if (relaciones.includes(false)) {
       return res.status(400).json({
-        error: "El contenedor o la operacion no existen o estan inactivos.",
+        error: "El contenedor o la operación no existen o están inactivos.",
       });
     }
 
     if (!(await validarOperacionPermiteContenedor(req.body.id_operacion))) {
       return res.status(400).json({
-        error: "Solo se puede asignar contenedor a operaciones no LCL, no cerradas, con servicio Maritimo, Terrestre o Bimodal.",
+        error: "Solo se puede asignar contenedor a operaciones no LCL, no cerradas, con servicio marítimo, terrestre o bimodal.",
       });
     }
 
     if (!(await validarContenedorDisponible(req.body.id_contenedor, id_asignacion))) {
       return res.status(400).json({
-        error: "Ese contenedor ya esta asignado a una operacion que no esta cerrada.",
+        error: "Ese contenedor ya está asignado a una operación que no está cerrada.",
       });
     }
 
@@ -286,13 +286,13 @@ router.put("/:id_asignacion", async (req, res) => {
 
     if (!fechaLlegadaPuerto) {
       return res.status(400).json({
-        error: "La operacion debe tener ETA para asignar un contenedor.",
+        error: "La operación debe tener ETA para asignar un contenedor.",
       });
     }
 
     if (req.body.fecha_devolucion && req.body.fecha_devolucion < fechaLlegadaPuerto) {
       return res.status(400).json({
-        error: "La fecha de devolucion no puede ser menor a la ETA de la operacion.",
+        error: "La fecha de devolución no puede ser menor a la ETA de la operación.",
       });
     }
 
@@ -318,14 +318,14 @@ router.put("/:id_asignacion", async (req, res) => {
     );
 
     if (result.affectedRows === 0) {
-      return res.status(404).json({ error: "Asignacion no encontrada." });
+      return res.status(404).json({ error: "Asignación no encontrada." });
     }
 
-    res.json({ mensaje: "Asignacion actualizada correctamente." });
+    res.json({ mensaje: "Asignación actualizada correctamente." });
   } catch (error) {
-    console.error("Error al actualizar asignacion de contenedor:", error);
+    console.error("Error al actualizar asignación de contenedor:", error);
     res.status(500).json({
-      error: "Error al actualizar asignacion de contenedor",
+      error: "Error al actualizar asignación de contenedor",
       detalle: error.message,
     });
   }
@@ -344,14 +344,14 @@ router.delete("/:id_asignacion", async (req, res) => {
     );
 
     if (result.affectedRows === 0) {
-      return res.status(404).json({ error: "Asignacion no encontrada." });
+      return res.status(404).json({ error: "Asignación no encontrada." });
     }
 
-    res.json({ mensaje: "Asignacion eliminada correctamente." });
+    res.json({ mensaje: "Asignación eliminada correctamente." });
   } catch (error) {
-    console.error("Error al eliminar asignacion de contenedor:", error);
+    console.error("Error al eliminar asignación de contenedor:", error);
     res.status(500).json({
-      error: "Error al eliminar asignacion de contenedor",
+      error: "Error al eliminar asignación de contenedor",
       detalle: error.message,
     });
   }

@@ -52,7 +52,7 @@ const ProtectedRoute = () => {
   if (status === "checking") {
     return (
       <div className="min-vh-100 d-flex align-items-center justify-content-center">
-        <span className="text-muted">Validando sesion...</span>
+        <span className="text-muted">Validando sesión...</span>
       </div>
     );
   }

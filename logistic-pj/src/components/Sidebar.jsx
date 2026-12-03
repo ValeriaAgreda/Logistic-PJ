@@ -208,7 +208,7 @@ const Sidebar = () => {
       },
       {
         id: "parameters",
-        label: "Parametros",
+        label: "Parámetros",
         icon: "pi pi-cog",
         roles: [ROLE_KEYS.ADMIN],
         children: [
@@ -235,7 +235,7 @@ const Sidebar = () => {
           },
           {
             id: "estado-operacion",
-            label: "Estado de Operacion",
+            label: "Estado de Operación",
             icon: "pi pi-sync",
             path: "/estado-operacion",
             roles: [ROLE_KEYS.ADMIN],
@@ -263,7 +263,7 @@ const Sidebar = () => {
           },
           {
             id: "tipo-nacionalizacion",
-            label: "Tipo de Nacionalizacion",
+            label: "Tipo de Nacionalización",
             icon: "pi pi-globe",
             path: "/tipo-nacionalizacion",
             roles: [ROLE_KEYS.ADMIN],
@@ -279,7 +279,7 @@ const Sidebar = () => {
       },
       {
         id: "logistics",
-        label: "Logistica",
+        label: "Logística",
         icon: "pi pi-truck",
         roles: [ROLE_KEYS.ADMIN],
         children: [
@@ -498,7 +498,7 @@ const Sidebar = () => {
 
       <button type="button" className="logout-button" onClick={handleLogout}>
         {renderIcon("pi pi-sign-out")}
-        <span>Cerrar sesion</span>
+        <span>Cerrar sesión</span>
       </button>
     </aside>
   );

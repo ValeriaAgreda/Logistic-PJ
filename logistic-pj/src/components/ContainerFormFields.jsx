@@ -1,3 +1,4 @@
+import RequiredMark from "./RequiredMark";
 import React from "react";
 
 const ContainerFormFields = ({
@@ -17,7 +18,7 @@ const ContainerFormFields = ({
   return (
     <>
       <div className="mb-3">
-        <label className="form-label">Numero de contenedor</label>
+        <label className="form-label">Número de contenedor<RequiredMark /></label>
         <input
           className={`form-control ${errores.numero_contenedor ? "is-invalid" : ""}`}
           value={contenedor.numero_contenedor || ""}
@@ -30,7 +31,7 @@ const ContainerFormFields = ({
 
       <div className="mb-3">
         <div className="d-flex justify-content-between align-items-center gap-2 mb-1">
-          <label className="form-label m-0">Tipo de contenedor</label>
+          <label className="form-label m-0">Tipo de contenedor<RequiredMark /></label>
           {onCreateTipoContenedor && (
             <button
               type="button"

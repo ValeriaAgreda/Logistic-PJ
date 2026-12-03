@@ -1,3 +1,4 @@
+import RequiredMark from "../components/RequiredMark";
 import React, { useEffect, useMemo, useState } from "react";
 import * as bootstrap from "bootstrap";
 
@@ -18,9 +19,9 @@ const CostType = () => {
     const e = {};
 
     if (!tipo.descripcion || !tipo.descripcion.trim()) {
-      e.descripcion = "La descripcion es obligatoria.";
+      e.descripcion = "La descripción es obligatoria.";
     } else if (tipo.descripcion.trim().length > 50) {
-      e.descripcion = "La descripcion no puede superar 50 caracteres.";
+      e.descripcion = "La descripción no puede superar 50 caracteres.";
     }
 
     return e;
@@ -228,7 +229,7 @@ const CostType = () => {
             </small>
           ) : (
             <small className="text-muted">
-              Selecciona un tipo de costo para Editar/Eliminar
+              Selecciona un tipo de costo para editar o eliminar
             </small>
           )}
         </div>
@@ -255,7 +256,7 @@ const CostType = () => {
               <label className="form-label">Buscar</label>
               <input
                 className="form-control"
-                placeholder="Buscar por descripcion..."
+                placeholder="Buscar por descripción..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
@@ -282,7 +283,7 @@ const CostType = () => {
                 <th style={{ width: 48 }} className="text-center">
                   #
                 </th>
-                <th>Descripcion</th>
+                <th>Descripción</th>
               </tr>
             </thead>
             <tbody>
@@ -328,7 +329,7 @@ const CostType = () => {
             </div>
             <div className="modal-body">
               <div className="mb-3">
-                <label className="form-label">Descripcion</label>
+                <label className="form-label">Descripción<RequiredMark /></label>
                 <input
                   type="text"
                   className={`form-control ${
@@ -376,7 +377,7 @@ const CostType = () => {
               {tipoSeleccionado && (
                 <>
                   <div className="mb-3">
-                    <label className="form-label">Descripcion</label>
+                    <label className="form-label">Descripción<RequiredMark /></label>
                     <input
                       type="text"
                       className={`form-control ${
@@ -427,7 +428,7 @@ const CostType = () => {
             <div className="modal-body">
               {tipoAEliminar && (
                 <p>
-                  Seguro que deseas desactivar{" "}
+                  ¿Seguro que deseas desactivar{" "}
                   <strong>{tipoAEliminar.descripcion}</strong>?
                 </p>
               )}

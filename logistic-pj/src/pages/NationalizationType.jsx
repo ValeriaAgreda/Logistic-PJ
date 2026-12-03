@@ -1,3 +1,4 @@
+import RequiredMark from "../components/RequiredMark";
 import React, { useEffect, useMemo, useState } from "react";
 import * as bootstrap from "bootstrap";
 
@@ -18,9 +19,9 @@ const NationalizationType = () => {
     const e = {};
 
     if (!tipo.descripcion || !tipo.descripcion.trim()) {
-      e.descripcion = "La descripcion es obligatoria.";
+      e.descripcion = "La descripción es obligatoria.";
     } else if (tipo.descripcion.trim().length > 50) {
-      e.descripcion = "La descripcion no puede superar 50 caracteres.";
+      e.descripcion = "La descripción no puede superar 50 caracteres.";
     }
 
     return e;
@@ -35,13 +36,13 @@ const NationalizationType = () => {
       const data = await res.json();
 
       if (!res.ok) {
-        console.error(data?.error || "Error al obtener tipos de nacionalizacion");
+        console.error(data?.error || "Error al obtener tipos de nacionalización");
         return;
       }
 
       setTiposNacionalizacion(Array.isArray(data) ? data : []);
     } catch (error) {
-      console.error("Error al obtener tipos de nacionalizacion:", error);
+      console.error("Error al obtener tipos de nacionalización:", error);
     }
   };
 
@@ -88,7 +89,7 @@ const NationalizationType = () => {
       const data = await res.json();
 
       if (!res.ok) {
-        alert(data?.error || "Error al crear tipo de nacionalizacion");
+        alert(data?.error || "Error al crear tipo de nacionalización");
         return;
       }
 
@@ -99,7 +100,7 @@ const NationalizationType = () => {
       setNuevoTipo(tipoInicial);
       setErrores({});
     } catch (error) {
-      console.error("Error al crear tipo de nacionalizacion:", error);
+      console.error("Error al crear tipo de nacionalización:", error);
       alert("Error en el servidor");
     }
   };
@@ -129,7 +130,7 @@ const NationalizationType = () => {
       const data = await res.json();
 
       if (!res.ok) {
-        alert(data?.error || "Error al actualizar tipo de nacionalizacion");
+        alert(data?.error || "Error al actualizar tipo de nacionalización");
         return;
       }
 
@@ -140,7 +141,7 @@ const NationalizationType = () => {
       setTipoSeleccionado(null);
       setErrores({});
     } catch (error) {
-      console.error("Error al actualizar tipo de nacionalizacion:", error);
+      console.error("Error al actualizar tipo de nacionalización:", error);
       alert("Error en el servidor");
     }
   };
@@ -160,7 +161,7 @@ const NationalizationType = () => {
       const data = await res.json();
 
       if (!res.ok) {
-        alert(data?.error || "Error al eliminar tipo de nacionalizacion");
+        alert(data?.error || "Error al eliminar tipo de nacionalización");
         return;
       }
 
@@ -171,7 +172,7 @@ const NationalizationType = () => {
       setTipoAEliminar(null);
       setSelectedId(null);
     } catch (error) {
-      console.error("Error al eliminar tipo de nacionalizacion:", error);
+      console.error("Error al eliminar tipo de nacionalización:", error);
       alert("Error en el servidor");
     }
   };
@@ -229,7 +230,7 @@ const NationalizationType = () => {
             </small>
           ) : (
             <small className="text-muted">
-              Selecciona un tipo de nacionalizacion para Editar/Eliminar
+              Selecciona un tipo de nacionalización para editar o eliminar
             </small>
           )}
         </div>
@@ -256,7 +257,7 @@ const NationalizationType = () => {
               <label className="form-label">Buscar</label>
               <input
                 className="form-control"
-                placeholder="Buscar por descripcion..."
+                placeholder="Buscar por descripción..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
@@ -283,7 +284,7 @@ const NationalizationType = () => {
                 <th style={{ width: 48 }} className="text-center">
                   #
                 </th>
-                <th>Descripcion</th>
+                <th>Descripción</th>
               </tr>
             </thead>
             <tbody>
@@ -324,12 +325,12 @@ const NationalizationType = () => {
         <div className="modal-dialog modal-dialog-centered">
           <div className="modal-content shadow rounded-3">
             <div className="modal-header">
-              <h5 className="modal-title">Agregar tipo de nacionalizacion</h5>
+              <h5 className="modal-title">Agregar tipo de nacionalización</h5>
               <button className="btn-close" data-bs-dismiss="modal" />
             </div>
             <div className="modal-body">
               <div className="mb-3">
-                <label className="form-label">Descripcion</label>
+                <label className="form-label">Descripción<RequiredMark /></label>
                 <input
                   type="text"
                   className={`form-control ${
@@ -371,13 +372,13 @@ const NationalizationType = () => {
         <div className="modal-dialog modal-dialog-centered">
           <div className="modal-content shadow rounded-3">
             <div className="modal-header">
-              <h5 className="modal-title">Editar tipo de nacionalizacion</h5>
+              <h5 className="modal-title">Editar tipo de nacionalización</h5>
               <button className="btn-close" data-bs-dismiss="modal" />
             </div>
             <div className="modal-body">
               {tipoSeleccionado && (
                 <div className="mb-3">
-                  <label className="form-label">Descripcion</label>
+                  <label className="form-label">Descripción<RequiredMark /></label>
                   <input
                     type="text"
                     className={`form-control ${
@@ -420,13 +421,13 @@ const NationalizationType = () => {
         <div className="modal-dialog modal-dialog-centered">
           <div className="modal-content shadow rounded-3">
             <div className="modal-header">
-              <h5 className="modal-title">Eliminar tipo de nacionalizacion</h5>
+              <h5 className="modal-title">Eliminar tipo de nacionalización</h5>
               <button className="btn-close" data-bs-dismiss="modal" />
             </div>
             <div className="modal-body">
               {tipoAEliminar && (
                 <p>
-                  Seguro que deseas desactivar{" "}
+                  ¿Seguro que deseas desactivar{" "}
                   <strong>{tipoAEliminar.descripcion}</strong>?
                 </p>
               )}

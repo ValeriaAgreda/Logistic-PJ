@@ -1,3 +1,4 @@
+import RequiredMark from "../components/RequiredMark";
 import React, { useEffect, useMemo, useState } from "react";
 import * as bootstrap from "bootstrap";
 
@@ -94,7 +95,7 @@ const UserRoleAssignments = () => {
         setRoles(Array.isArray(dataRoles) ? dataRoles : []);
       }
     } catch (error) {
-      console.error("Error al cargar catalogos de asignación:", error);
+      console.error("Error al cargar catálogos de asignación:", error);
     }
   };
 
@@ -164,7 +165,7 @@ const UserRoleAssignments = () => {
       setNuevaAsignacion(asignacionInicial);
       setErrores({});
     } catch (error) {
-      console.error("Error al crear asignacion:", error);
+      console.error("Error al crear asignación:", error);
       alert("Error en el servidor");
     }
   };
@@ -206,7 +207,7 @@ const UserRoleAssignments = () => {
       setAsignacionSeleccionada(null);
       setErrores({});
     } catch (error) {
-      console.error("Error al actualizar asignacion:", error);
+      console.error("Error al actualizar asignación:", error);
       alert("Error en el servidor");
     }
   };
@@ -237,7 +238,7 @@ const UserRoleAssignments = () => {
       setAsignacionAEliminar(null);
       setSelectedId(null);
     } catch (error) {
-      console.error("Error al eliminar asignacion:", error);
+      console.error("Error al eliminar asignación:", error);
       alert("Error en el servidor");
     }
   };
@@ -298,7 +299,7 @@ const UserRoleAssignments = () => {
             </small>
           ) : (
             <small className="text-muted">
-              Selecciona una asignación para Editar/Eliminar
+              Selecciona una asignación para editar o eliminar
             </small>
           )}
         </div>
@@ -352,11 +353,11 @@ const UserRoleAssignments = () => {
                 <th style={{ width: 48 }} className="text-center">
                   #
                 </th>
-                <th>Nombre Completo</th>
+                <th>Nombre completo</th>
                 <th>Usuario</th>
                 <th>Rol</th>
-                <th>Fecha Asignacion</th>
-                <th>Asignado Por</th>
+                <th>Fecha de asignación</th>
+                <th>Asignado por</th>
               </tr>
             </thead>
             <tbody>
@@ -401,7 +402,7 @@ const UserRoleAssignments = () => {
             </div>
             <div className="modal-body">
               <div className="mb-3">
-                <label className="form-label">Usuario</label>
+                <label className="form-label">Usuario<RequiredMark /></label>
                 <select
                   className={`form-select ${errores.id_usuario ? "is-invalid" : ""}`}
                   value={nuevaAsignacion.id_usuario}
@@ -425,7 +426,7 @@ const UserRoleAssignments = () => {
               </div>
 
               <div className="mb-3">
-                <label className="form-label">Rol</label>
+                <label className="form-label">Rol<RequiredMark /></label>
                 <select
                   className={`form-select ${errores.id_rol ? "is-invalid" : ""}`}
                   value={nuevaAsignacion.id_rol}
@@ -471,7 +472,7 @@ const UserRoleAssignments = () => {
               {asignacionSeleccionada && (
                 <>
                   <div className="mb-3">
-                    <label className="form-label">Usuario</label>
+                    <label className="form-label">Usuario<RequiredMark /></label>
                     <select
                       className={`form-select ${errores.id_usuario ? "is-invalid" : ""}`}
                       value={asignacionSeleccionada.id_usuario}
@@ -495,7 +496,7 @@ const UserRoleAssignments = () => {
                   </div>
 
                   <div className="mb-3">
-                    <label className="form-label">Rol</label>
+                    <label className="form-label">Rol<RequiredMark /></label>
                     <select
                       className={`form-select ${errores.id_rol ? "is-invalid" : ""}`}
                       value={asignacionSeleccionada.id_rol}
@@ -542,7 +543,7 @@ const UserRoleAssignments = () => {
             <div className="modal-body">
               {asignacionAEliminar && (
                 <p>
-                  Seguro que deseas desactivar la asignacion de{" "}
+                  ¿Seguro que deseas desactivar la asignación de{" "}
                   <strong>{asignacionAEliminar.rol_descripcion}</strong> para{" "}
                   <strong>{asignacionAEliminar.nombre_completo}</strong>?
                 </p>

@@ -24,7 +24,7 @@ const validarYNormalizarTipoCambio = (valor, moneda) => {
   ) {
     return {
       valor: null,
-      error: "El tipo de cambio es obligatorio para dolares y debe ser un numero mayor a cero.",
+      error: "El tipo de cambio es obligatorio para dólares y debe ser un número mayor a cero.",
     };
   }
 

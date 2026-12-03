@@ -24,7 +24,7 @@ export const validarTipoCambio = (movimiento, monedas = []) => {
     !Number.isFinite(Number(movimiento.tipo_cambio)) ||
     Number(movimiento.tipo_cambio) <= 0
   ) {
-    return "El tipo de cambio es obligatorio para dolares y debe ser mayor a cero.";
+    return "El tipo de cambio es obligatorio para dólares y debe ser mayor a cero.";
   }
   return null;
 };

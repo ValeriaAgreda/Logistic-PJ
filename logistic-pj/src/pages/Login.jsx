@@ -1,3 +1,4 @@
+import RequiredMark from "../components/RequiredMark";
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "../styles/login.css";
@@ -66,7 +67,7 @@ const Login = () => {
               {error && <div className="alert alert-danger">{error}</div>}
 
               <div className="form-group mb-3">
-                <label>Correo</label>
+                <label>Correo<RequiredMark /></label>
                 <input
                   type="email"
                   className="form-control"
@@ -77,7 +78,7 @@ const Login = () => {
               </div>
 
               <div className="form-group mb-4">
-                <label>Contraseña</label>
+                <label>Contraseña<RequiredMark /></label>
                 <input
                   type="password"
                   className="form-control"

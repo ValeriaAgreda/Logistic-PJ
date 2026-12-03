@@ -86,13 +86,13 @@ router.post("/", async (req, res) => {
     }
 
     if (!nro_cuenta || !String(nro_cuenta).trim()) {
-      return res.status(400).json({ error: "El numero de cuenta es obligatorio." });
+      return res.status(400).json({ error: "El número de cuenta es obligatorio." });
     }
 
     if (!validarNumeroCuenta(nro_cuenta)) {
       return res.status(400).json({
         error:
-          "El numero de cuenta debe tener entre 5 y 34 caracteres y solo puede contener letras, numeros, espacios o guiones.",
+          "El número de cuenta debe tener entre 5 y 34 caracteres y solo puede contener letras, números, espacios o guiones.",
       });
     }
 
@@ -112,7 +112,7 @@ router.post("/", async (req, res) => {
     );
 
     if (proveedores.length === 0) {
-      return res.status(400).json({ error: "El proveedor seleccionado no es valido." });
+      return res.status(400).json({ error: "El proveedor seleccionado no es válido." });
     }
 
     const [result] = await db.query(
@@ -166,13 +166,13 @@ router.put("/:id_cuenta", async (req, res) => {
     }
 
     if (!nro_cuenta || !String(nro_cuenta).trim()) {
-      return res.status(400).json({ error: "El numero de cuenta es obligatorio." });
+      return res.status(400).json({ error: "El número de cuenta es obligatorio." });
     }
 
     if (!validarNumeroCuenta(nro_cuenta)) {
       return res.status(400).json({
         error:
-          "El numero de cuenta debe tener entre 5 y 34 caracteres y solo puede contener letras, numeros, espacios o guiones.",
+          "El número de cuenta debe tener entre 5 y 34 caracteres y solo puede contener letras, números, espacios o guiones.",
       });
     }
 
@@ -192,7 +192,7 @@ router.put("/:id_cuenta", async (req, res) => {
     );
 
     if (proveedores.length === 0) {
-      return res.status(400).json({ error: "El proveedor seleccionado no es valido." });
+      return res.status(400).json({ error: "El proveedor seleccionado no es válido." });
     }
 
     const [result] = await db.query(

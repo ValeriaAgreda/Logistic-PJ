@@ -40,15 +40,15 @@ const validarCosto = (body) => {
   const errores = [];
 
   if (!body.id_operacion || Number.isNaN(Number(body.id_operacion))) {
-    errores.push("Selecciona una operacion valida.");
+    errores.push("Selecciona una operación válida.");
   }
 
   if (!body.id_tipo_costo || Number.isNaN(Number(body.id_tipo_costo))) {
-    errores.push("Selecciona un tipo de costo valido.");
+    errores.push("Selecciona un tipo de costo válido.");
   }
 
   if (!body.id_moneda || Number.isNaN(Number(body.id_moneda))) {
-    errores.push("Selecciona una moneda valida.");
+    errores.push("Selecciona una moneda válida.");
   }
 
   if (
@@ -58,7 +58,7 @@ const validarCosto = (body) => {
     Number.isNaN(Number(body.monto)) ||
     Number(body.monto) < 0
   ) {
-    errores.push("El monto debe ser un numero valido.");
+    errores.push("El monto debe ser un número válido.");
   }
 
   return errores;
@@ -126,7 +126,7 @@ const obtenerVentaActivaMismaOperacionTipo = async (idOperacion, idTipoCosto) =>
 
 const validarReglasNegocioCosto = async (body, moneda, tipoCambio, idCostoExcluir = null) => {
   if (await existeCostoActivo(body.id_operacion, body.id_tipo_costo, idCostoExcluir)) {
-    return "Ya existe un costo activo con ese tipo de costo para esa operacion.";
+    return "Ya existe un costo activo con ese tipo de costo para esa operación.";
   }
 
   const venta = await obtenerVentaActivaMismaOperacionTipo(body.id_operacion, body.id_tipo_costo);
@@ -185,8 +185,8 @@ router.get("/", async (_req, res) => {
 
     res.json(rows);
   } catch (error) {
-    console.error("Error al obtener costos de operacion:", error);
-    res.status(500).json({ error: "Error al obtener costos de operacion" });
+    console.error("Error al obtener costos de operación:", error);
+    res.status(500).json({ error: "Error al obtener costos de operación" });
   }
 });
 
@@ -214,7 +214,7 @@ router.post("/", async (req, res) => {
 
     if (relaciones.includes(false)) {
       return res.status(400).json({
-        error: "Uno de los registros relacionados no existe o esta inactivo.",
+        error: "Uno de los registros relacionados no existe o está inactivo.",
       });
     }
 
@@ -264,9 +264,9 @@ router.post("/", async (req, res) => {
       mensaje: "Costo registrado correctamente.",
     });
   } catch (error) {
-    console.error("Error al crear costo de operacion:", error);
+    console.error("Error al crear costo de operación:", error);
     res.status(500).json({
-      error: "Error al crear costo de operacion",
+      error: "Error al crear costo de operación",
       detalle: error.message,
     });
   }
@@ -297,7 +297,7 @@ router.put("/:id_costo", async (req, res) => {
 
     if (relaciones.includes(false)) {
       return res.status(400).json({
-        error: "Uno de los registros relacionados no existe o esta inactivo.",
+        error: "Uno de los registros relacionados no existe o está inactivo.",
       });
     }
 
@@ -348,9 +348,9 @@ router.put("/:id_costo", async (req, res) => {
 
     res.json({ mensaje: "Costo actualizado correctamente." });
   } catch (error) {
-    console.error("Error al actualizar costo de operacion:", error);
+    console.error("Error al actualizar costo de operación:", error);
     res.status(500).json({
-      error: "Error al actualizar costo de operacion",
+      error: "Error al actualizar costo de operación",
       detalle: error.message,
     });
   }
@@ -377,9 +377,9 @@ router.delete("/:id_costo", async (req, res) => {
 
     res.json({ mensaje: "Costo eliminado correctamente." });
   } catch (error) {
-    console.error("Error al eliminar costo de operacion:", error);
+    console.error("Error al eliminar costo de operación:", error);
     res.status(500).json({
-      error: "Error al eliminar costo de operacion",
+      error: "Error al eliminar costo de operación",
       detalle: error.message,
     });
   }

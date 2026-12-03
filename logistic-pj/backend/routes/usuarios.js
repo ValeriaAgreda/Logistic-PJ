@@ -107,17 +107,17 @@ router.post("/", async (req, res) => {
     }
 
     if (!EMAIL_REGEX.test(String(correo).trim().toLowerCase())) {
-      return res.status(400).json({ error: "El correo no es valido." });
+      return res.status(400).json({ error: "El correo no es válido." });
     }
 
     if (!contrasena || !String(contrasena).trim()) {
-      return res.status(400).json({ error: "La contrasena es obligatoria." });
+      return res.status(400).json({ error: "La contraseña es obligatoria." });
     }
 
     if (!PASSWORD_REGEX.test(String(contrasena))) {
       return res.status(400).json({
         error:
-          "La contraseña debe tener minimo 8 caracteres, mayuscula, minuscula, numero y caracter especial.",
+          "La contraseña debe tener mínimo 8 caracteres, mayúscula, minúscula, número y carácter especial.",
       });
     }
 
@@ -211,7 +211,7 @@ router.put("/:id_usuario", async (req, res) => {
     }
 
     if (!EMAIL_REGEX.test(String(correo).trim().toLowerCase())) {
-      return res.status(400).json({ error: "El correo no es valido." });
+      return res.status(400).json({ error: "El correo no es válido." });
     }
 
     const correoNormalizado = String(correo).trim().toLowerCase();
@@ -253,7 +253,7 @@ router.put("/:id_usuario", async (req, res) => {
     if (contrasena && String(contrasena).trim() && !PASSWORD_REGEX.test(String(contrasena))) {
       return res.status(400).json({
         error:
-          "La contraseña debe tener minimo 8 caracteres, mayuscula, minuscula, numero y caracter especial.",
+          "La contraseña debe tener mínimo 8 caracteres, mayúscula, minúscula, número y carácter especial.",
       });
     }
 
@@ -306,7 +306,7 @@ router.delete("/:id_usuario", async (req, res) => {
 
     if (totalAsignaciones > 0 && !confirmarCascada) {
       return res.status(409).json({
-        error: "Este usuario tiene un rol asignado. Desea eliminarlo?",
+        error: "Este usuario tiene un rol asignado. ¿Deseas eliminarlo?",
         requiere_confirmacion: true,
         total_asignaciones: totalAsignaciones,
       });

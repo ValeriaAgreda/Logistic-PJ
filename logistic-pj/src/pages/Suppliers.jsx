@@ -1,3 +1,4 @@
+import RequiredMark from "../components/RequiredMark";
 import React, { useEffect, useMemo, useState } from "react";
 import "../styles/suppliers.css";
 import * as bootstrap from "bootstrap";
@@ -126,7 +127,7 @@ const Suppliers = () => {
     }
 
     if (!NIT_REGEX.test(nitNormalizado)) {
-      e.nit = "El NIT debe tener entre 5 y 12 digitos, solo numeros.";
+      e.nit = "El NIT debe tener entre 5 y 12 dígitos, solo números.";
     }
 
     if (NIT_REGEX.test(nitNormalizado)) {
@@ -150,7 +151,7 @@ const Suppliers = () => {
         normalizePhoneForSave(p.telefono, p.telefonoPais, phoneCountries)
       )
     ) {
-      e.telefono = "Selecciona un pais e ingresa un telefono valido.";
+      e.telefono = "Selecciona un país e ingresa un teléfono válido.";
     }
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(p.correo || "").trim())) {
@@ -393,7 +394,7 @@ const Suppliers = () => {
 
     return (
       <div className="mb-3">
-        <label className="form-label">{label}</label>
+        <label className="form-label">{label}<RequiredMark /></label>
         <input
           type={isNit ? "tel" : type}
           className={`form-control ${error ? "is-invalid" : ""}`}
@@ -421,7 +422,7 @@ const Suppliers = () => {
 
     return (
       <div className="mb-3">
-        <label className="form-label">Telefono</label>
+        <label className="form-label">Teléfono<RequiredMark /></label>
         <div className="input-group position-relative">
           <button
             type="button"
@@ -487,7 +488,7 @@ const Suppliers = () => {
             onChange={(e) =>
               onChange(buildPhone(parts.countryCode, e.target.value), parts.countryId)
             }
-            placeholder="Numero local"
+            placeholder="Número local"
           />
           {error && <div className="invalid-feedback d-block">{error}</div>}
         </div>
@@ -567,7 +568,7 @@ const Suppliers = () => {
             </small>
           ) : (
             <small className="text-muted">
-              Selecciona un proveedor para Editar/Eliminar
+              Selecciona un proveedor para editar o eliminar
             </small>
           )}
         </div>
@@ -754,7 +755,7 @@ const Suppliers = () => {
               )}
 
               <div className="mb-3">
-                <label className="form-label">Tipo de servicio</label>
+                <label className="form-label">Tipo de servicio<RequiredMark /></label>
                 <select
                   className={`form-select ${
                     errores.id_tipo_servicio ? "is-invalid" : ""
@@ -892,7 +893,7 @@ const Suppliers = () => {
                   )}
 
                   <div className="mb-3">
-                    <label className="form-label">Tipo de servicio</label>
+                    <label className="form-label">Tipo de servicio<RequiredMark /></label>
                     <select
                       className={`form-select ${
                         errores.id_tipo_servicio ? "is-invalid" : ""

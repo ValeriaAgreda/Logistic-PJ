@@ -1,3 +1,4 @@
+import RequiredMark from "../components/RequiredMark";
 import React, { useEffect, useMemo, useState } from "react";
 import * as bootstrap from "bootstrap";
 
@@ -65,7 +66,7 @@ const Users = () => {
     } else if (usuario.correo.trim().length > 100) {
       e.correo = "El correo no puede superar 100 caracteres.";
     } else if (!EMAIL_REGEX.test(usuario.correo.trim())) {
-      e.correo = "El correo no es valido.";
+      e.correo = "El correo no es válido.";
     }
 
     if (requiereContrasena) {
@@ -75,14 +76,14 @@ const Users = () => {
         e.contrasena = "La contraseña no puede superar 50 caracteres.";
       } else if (!PASSWORD_REGEX.test(usuario.contrasena)) {
         e.contrasena =
-          "La contraseña debe tener minimo 8 caracteres, mayuscula, minuscula, numero y caracter especial.";
+          "La contraseña debe tener mínimo 8 caracteres, mayúscula, minúscula, número y carácter especial.";
       }
     } else if (usuario.contrasena && usuario.contrasena.trim()) {
       if (usuario.contrasena.trim().length > 50) {
         e.contrasena = "La contraseña no puede superar 50 caracteres.";
       } else if (!PASSWORD_REGEX.test(usuario.contrasena)) {
         e.contrasena =
-          "La contraseña debe tener minimo 8 caracteres, mayuscula, minuscula, numero y caracter especial.";
+          "La contraseña debe tener mínimo 8 caracteres, mayúscula, minúscula, número y carácter especial.";
       }
     }
 
@@ -330,7 +331,7 @@ const Users = () => {
             </small>
           ) : (
             <small className="text-muted">
-              Selecciona un usuario para Editar/Eliminar
+              Selecciona un usuario para editar o eliminar
             </small>
           )}
         </div>
@@ -440,7 +441,7 @@ const Users = () => {
                 ["contrasena", "Contraseña", "password"],
               ].map(([campo, label, type]) => (
                 <div className="mb-3" key={campo}>
-                  <label className="form-label">{label}</label>
+                  <label className="form-label">{label}<RequiredMark /></label>
                   <input
                     type={type}
                     className={`form-control ${errores[campo] ? "is-invalid" : ""}`}
@@ -458,8 +459,8 @@ const Users = () => {
                 </div>
               ))}
               <small className="text-muted d-block">
-                La contraseña debe tener minimo 8 caracteres, mayuscula,
-                minuscula, número y caracter especial.
+                La contraseña debe tener mínimo 8 caracteres, mayúscula,
+                minúscula, número y carácter especial.
               </small>
             </div>
             <div className="modal-footer">
@@ -489,10 +490,10 @@ const Users = () => {
                     ["apellidos", "Apellidos", "text"],
                     ["usuario", "Usuario", "text"],
                     ["correo", "Correo", "email"],
-                    ["contrasena", "Nueva contrasena", "password"],
+                    ["contrasena", "Nueva contraseña", "password"],
                   ].map(([campo, label, type]) => (
                     <div className="mb-3" key={campo}>
-                      <label className="form-label">{label}</label>
+                      <label className="form-label">{label}{campo !== "contrasena" && <RequiredMark />}</label>
                       <input
                         type={type}
                         className={`form-control ${errores[campo] ? "is-invalid" : ""}`}
@@ -510,8 +511,8 @@ const Users = () => {
                     </div>
                   ))}
                   <small className="text-muted d-block mb-3">
-                    Si cambias la contraseña, debe tener minimo 8 caracteres,
-                    mayuscula, minuscula, numero y caracter especial.
+                    Si cambias la contraseña, debe tener mínimo 8 caracteres,
+                    mayúscula, minúscula, número y carácter especial.
                   </small>
                 </>
               )}
@@ -546,11 +547,11 @@ const Users = () => {
                           ? "un rol asignado"
                           : `${totalRolesAEliminar} roles asignados`}
                       </strong>
-                      . Deseas eliminarlo junto con sus asignaciones de roles?
+                      . ¿Deseas eliminarlo junto con sus asignaciones de roles?
                     </p>
                   ) : (
                     <p>
-                      Seguro que deseas desactivar a{" "}
+                      ¿Seguro que deseas desactivar a{" "}
                       <strong>{usuarioAEliminar.nombre_completo}</strong>?
                     </p>
                   )}
@@ -562,7 +563,7 @@ const Users = () => {
                 Cancelar
               </button>
               <button className="btn btn-danger" onClick={eliminarUsuario}>
-                {confirmarEliminacionRoles ? "Si, eliminar" : "Eliminar"}
+                {confirmarEliminacionRoles ? "Sí, eliminar" : "Eliminar"}
               </button>
             </div>
           </div>

@@ -1,3 +1,4 @@
+import RequiredMark from "../components/RequiredMark";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as bootstrap from "bootstrap";
 import { useSearchParams } from "react-router-dom";
@@ -82,7 +83,7 @@ const Costs = () => {
     const e = {};
 
     if (!movimiento.id_operacion) {
-      e.id_operacion = "Selecciona una operacion.";
+      e.id_operacion = "Selecciona una operación.";
     }
 
     if (!movimiento.id_tipo_costo) {
@@ -98,7 +99,7 @@ const Costs = () => {
       Number.isNaN(Number(movimiento.monto)) ||
       Number(movimiento.monto) < 0
     ) {
-      e.monto = "Ingresa un monto valido.";
+      e.monto = "Ingresa un monto válido.";
     }
 
     const errorTipoCambio = validarTipoCambio(movimiento, monedas);
@@ -131,7 +132,7 @@ const Costs = () => {
 
       if (costoExistente) {
         e.id_tipo_costo =
-          "Ya existe un costo con ese tipo de costo para esta operacion.";
+          "Ya existe un costo con ese tipo de costo para esta operación.";
       }
     }
 
@@ -158,7 +159,7 @@ const Costs = () => {
 
       if (ventaExistente) {
         e.id_tipo_costo =
-          "Ya existe una venta con ese tipo de costo para esta operacion.";
+          "Ya existe una venta con ese tipo de costo para esta operación.";
       }
     }
 
@@ -436,7 +437,7 @@ const Costs = () => {
 
   const renderSelect = (label, field, state, setState, opciones, valueKey, labelKey) => (
     <div className="mb-3">
-      <label className="form-label">{label}</label>
+      <label className="form-label">{label}<RequiredMark /></label>
       <select
         className={`form-select ${errores[field] ? "is-invalid" : ""}`}
         value={state[field] || ""}
@@ -463,7 +464,7 @@ const Costs = () => {
     tiposCosto.find((tipo) => String(tipo.id_tipo_costo) === String(idTipoCosto));
   const renderSelectConErrores = (label, field, state, setState, opciones, valueKey, labelKey, erroresActuales) => (
     <div className="mb-3">
-      <label className="form-label">{label}</label>
+      <label className="form-label">{label}<RequiredMark /></label>
       <select
         className={`form-select ${erroresActuales[field] ? "is-invalid" : ""}`}
         value={state[field] || ""}
@@ -482,7 +483,7 @@ const Costs = () => {
   const renderTipoCambio = (state, setState, erroresActuales) =>
     monedaSeleccionadaEsDolar(state.id_moneda, monedas) ? (
       <div className="mb-3">
-        <label className="form-label">Tipo de cambio (Bs por USD)</label>
+        <label className="form-label">Tipo de cambio (Bs por USD)<RequiredMark /></label>
         <input
           type="number"
           min="0.0001"
@@ -511,7 +512,7 @@ const Costs = () => {
             </small>
           ) : (
             <small className="text-muted">
-              Selecciona un costo para Editar/Eliminar
+              Selecciona un costo para editar o eliminar
             </small>
           )}
         </div>
@@ -535,10 +536,10 @@ const Costs = () => {
         <div className="ui-card mb-3">
           <div className="row g-2 align-items-end">
             <div className="col-12 col-md-8">
-              <label className="form-label">Codigo de operacion</label>
+              <label className="form-label">Código de operación</label>
               <input
                 className="form-control"
-                placeholder="Escribe el codigo de operacion..."
+                placeholder="Escribe el código de operación..."
                 value={busquedaCodigoOperacion}
                 onChange={(e) => setBusquedaCodigoOperacion(e.target.value)}
                 onKeyDown={(e) => {
@@ -568,7 +569,7 @@ const Costs = () => {
 
         {!busquedaRealizada ? (
           <div className="ui-card text-center py-4 text-muted">
-            Escribe el codigo de operacion y presiona Buscar para ver sus costos.
+            Escribe el código de operación y presiona Buscar para ver sus costos.
           </div>
         ) : (
         <div className="row g-3 mb-3">
@@ -578,13 +579,13 @@ const Costs = () => {
                 <thead className="table-light">
                   <tr>
                     <th style={{ width: 48 }} className="text-center">#</th>
-                    <th>Operacion</th>
+                    <th>Operación</th>
                     <th>Tipo de costo</th>
                     <th>Moneda</th>
                     <th>Monto</th>
                     <th>Tipo de cambio</th>
                     <th>Monto en Bs</th>
-                    <th>Observacion</th>
+                    <th>Observación</th>
                     <th className="text-center">Venta</th>
                     <th>Registro</th>
                   </tr>
@@ -641,8 +642,8 @@ const Costs = () => {
                     <tr>
                       <td colSpan={10} className="text-center py-4 text-muted">
                         {operacionFiltradaExiste
-                          ? "No hay costos activos registrados para esa operacion."
-                          : "No hay ninguna operacion activa con ese codigo."}
+                          ? "No hay costos activos registrados para esa operación."
+                          : "No hay ninguna operación activa con ese código."}
                       </td>
                     </tr>
                   )}
@@ -677,7 +678,7 @@ const Costs = () => {
             </div>
             <div className="modal-body">
               {renderSelect(
-                "Operacion",
+                "Operación",
                 "id_operacion",
                 nuevoCosto,
                 setNuevoCosto,
@@ -708,7 +709,7 @@ const Costs = () => {
               {renderTipoCambio(nuevoCosto, setNuevoCosto, errores)}
 
               <div className="mb-3">
-                <label className="form-label">Monto</label>
+                <label className="form-label">Monto<RequiredMark /></label>
                 <input
                   type="number"
                   step="0.01"
@@ -727,7 +728,7 @@ const Costs = () => {
               </div>
 
               <div className="mb-3">
-                <label className="form-label">Observacion</label>
+                <label className="form-label">Observación</label>
                 <textarea
                   className="form-control"
                   rows="3"
@@ -764,7 +765,7 @@ const Costs = () => {
               {costoSeleccionado && (
                 <>
                   {renderSelect(
-                    "Operacion",
+                    "Operación",
                     "id_operacion",
                     costoSeleccionado,
                     setCostoSeleccionado,
@@ -795,7 +796,7 @@ const Costs = () => {
                   {renderTipoCambio(costoSeleccionado, setCostoSeleccionado, errores)}
 
                   <div className="mb-3">
-                    <label className="form-label">Monto</label>
+                    <label className="form-label">Monto<RequiredMark /></label>
                     <input
                       type="number"
                       step="0.01"
@@ -814,7 +815,7 @@ const Costs = () => {
                   </div>
 
                   <div className="mb-3">
-                    <label className="form-label">Observacion</label>
+                    <label className="form-label">Observación</label>
                     <textarea
                       className="form-control"
                       rows="3"
@@ -851,7 +852,7 @@ const Costs = () => {
             </div>
             <div className="modal-body">
               <div className="mb-3">
-                <label className="form-label">Operacion</label>
+                <label className="form-label">Operación</label>
                 <input className="form-control" value={obtenerOperacion(ventaDesdeCosto.id_operacion)?.codigo_operacion || ""} readOnly disabled />
                 {erroresVenta.id_operacion ? <div className="invalid-feedback d-block">{erroresVenta.id_operacion}</div> : null}
               </div>
@@ -875,7 +876,7 @@ const Costs = () => {
               {renderTipoCambio(ventaDesdeCosto, setVentaDesdeCosto, erroresVenta)}
 
               <div className="mb-3">
-                <label className="form-label">Monto</label>
+                <label className="form-label">Monto<RequiredMark /></label>
                 <input
                   type="number"
                   step="0.01"
@@ -887,7 +888,7 @@ const Costs = () => {
               </div>
 
               <div className="mb-3">
-                <label className="form-label">Observacion</label>
+                <label className="form-label">Observación</label>
                 <textarea
                   className="form-control"
                   rows="3"
@@ -918,7 +919,7 @@ const Costs = () => {
             <div className="modal-body">
               {costoAEliminar && (
                 <p>
-                  Seguro que deseas desactivar el costo de la operacion{" "}
+                  ¿Seguro que deseas desactivar el costo de la operación{" "}
                   <strong>{costoAEliminar.codigo_operacion}</strong>?
                 </p>
               )}

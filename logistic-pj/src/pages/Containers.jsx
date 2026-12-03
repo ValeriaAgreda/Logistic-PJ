@@ -1,3 +1,4 @@
+import RequiredMark from "../components/RequiredMark";
 import React, { useEffect, useMemo, useState } from "react";
 import * as bootstrap from "bootstrap";
 import ContainerFormFields from "../components/ContainerFormFields";
@@ -46,9 +47,9 @@ const Containers = () => {
     const e = {};
 
     if (!contenedor.numero_contenedor || !contenedor.numero_contenedor.trim()) {
-      e.numero_contenedor = "El numero de contenedor es obligatorio.";
+      e.numero_contenedor = "El número de contenedor es obligatorio.";
     } else if (contenedor.numero_contenedor.trim().length > 70) {
-      e.numero_contenedor = "El numero de contenedor no puede superar 70 caracteres.";
+      e.numero_contenedor = "El número de contenedor no puede superar 70 caracteres.";
     } else {
       const numeroNormalizado = contenedor.numero_contenedor.trim().toUpperCase();
       const numeroDuplicado = contenedores.some(
@@ -58,7 +59,7 @@ const Containers = () => {
       );
 
       if (numeroDuplicado) {
-        e.numero_contenedor = "Ya existe un contenedor registrado con ese numero.";
+        e.numero_contenedor = "Ya existe un contenedor registrado con ese número.";
       }
     }
 
@@ -75,7 +76,7 @@ const Containers = () => {
       contenedor.peso_bruto !== null &&
       Number.isNaN(Number(contenedor.peso_bruto))
     ) {
-      e.peso_bruto = "El peso bruto debe ser numerico.";
+      e.peso_bruto = "El peso bruto debe ser numérico.";
     }
 
     return e;
@@ -158,7 +159,7 @@ const Containers = () => {
 
     if (!descripcion) {
       setErroresTipoContenedor({
-        descripcion: "La descripcion es obligatoria.",
+        descripcion: "La descripción es obligatoria.",
       });
       return;
     }
@@ -379,7 +380,7 @@ const Containers = () => {
             </small>
           ) : (
             <small className="text-muted">
-              Selecciona un contenedor para Editar/Eliminar
+              Selecciona un contenedor para editar o eliminar
             </small>
           )}
         </div>
@@ -406,7 +407,7 @@ const Containers = () => {
               <label className="form-label">Buscar</label>
               <input
                 className="form-control"
-                placeholder="Buscar por numero o tipo..."
+                placeholder="Buscar por número o tipo..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
@@ -433,10 +434,10 @@ const Containers = () => {
                 <th style={{ width: 48 }} className="text-center">
                   #
                 </th>
-                <th>Numero</th>
+                <th>Número</th>
                 <th>Tipo</th>
                 <th>Naviera</th>
-                <th>Peso Bruto</th>
+                <th>Peso bruto</th>
                 <th>Registro</th>
               </tr>
             </thead>
@@ -541,7 +542,7 @@ const Containers = () => {
             <div className="modal-body">
               {contenedorAEliminar && (
                 <p>
-                  Seguro que deseas desactivar el contenedor{" "}
+                  ¿Seguro que deseas desactivar el contenedor{" "}
                   <strong>{contenedorAEliminar.numero_contenedor}</strong>?
                 </p>
               )}
@@ -567,7 +568,7 @@ const Containers = () => {
             </div>
             <div className="modal-body">
               <div className="mb-3">
-                <label className="form-label">Descripcion</label>
+                <label className="form-label">Descripción<RequiredMark /></label>
                 <input
                   className={`form-control ${
                     erroresTipoContenedor.descripcion ? "is-invalid" : ""

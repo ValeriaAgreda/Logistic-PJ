@@ -7,15 +7,15 @@ const normalizarDescripcion = (valor) => String(valor ?? "").trim().toUpperCase(
 
 const validarDescripcion = (valor) => {
   const descripcion = normalizarDescripcion(valor);
-  if (!descripcion) return "La descripcion es obligatoria.";
-  if (descripcion.length > 50) return "La descripcion no puede superar 50 caracteres.";
-  if (!/^[A-Z]+$/.test(descripcion)) return "La descripcion solo puede contener letras.";
+  if (!descripcion) return "La descripción es obligatoria.";
+  if (descripcion.length > 50) return "La descripción no puede superar 50 caracteres.";
+  if (!/^[A-Z]+$/.test(descripcion)) return "La descripción solo puede contener letras.";
   return null;
 };
 
 const responderErrorBaseDatos = (res, error, accion) => {
   if (error?.code === "ER_DUP_ENTRY") {
-    return res.status(409).json({ error: "Ya existe un Incoterm con esa descripcion." });
+    return res.status(409).json({ error: "Ya existe un Incoterm con esa descripción." });
   }
   console.error(`Error al ${accion} Incoterm:`, error);
   return res.status(500).json({ error: `Error al ${accion} Incoterm` });
@@ -68,7 +68,7 @@ router.post("/", async (req, res) => {
 
     if (existentes.length) {
       if (Number(existentes[0].estado) === 1) {
-        return res.status(409).json({ error: "Ya existe un Incoterm con esa descripcion." });
+        return res.status(409).json({ error: "Ya existe un Incoterm con esa descripción." });
       }
       await db.query(
         `UPDATE incoterms SET estado = 1 WHERE id_incoterm = ?`,

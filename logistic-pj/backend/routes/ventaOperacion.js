@@ -40,15 +40,15 @@ const validarVenta = (body) => {
   const errores = [];
 
   if (!body.id_operacion || Number.isNaN(Number(body.id_operacion))) {
-    errores.push("Selecciona una operacion valida.");
+    errores.push("Selecciona una operación válida.");
   }
 
   if (!body.id_tipo_costo || Number.isNaN(Number(body.id_tipo_costo))) {
-    errores.push("Selecciona un tipo de costo valido.");
+    errores.push("Selecciona un tipo de costo válido.");
   }
 
   if (!body.id_moneda || Number.isNaN(Number(body.id_moneda))) {
-    errores.push("Selecciona una moneda valida.");
+    errores.push("Selecciona una moneda válida.");
   }
 
   if (
@@ -58,7 +58,7 @@ const validarVenta = (body) => {
     Number.isNaN(Number(body.monto)) ||
     Number(body.monto) < 0
   ) {
-    errores.push("El monto debe ser un numero valido.");
+    errores.push("El monto debe ser un número válido.");
   }
 
   return errores;
@@ -126,7 +126,7 @@ const obtenerCostoActivoMismaOperacionTipo = async (idOperacion, idTipoCosto) =>
 
 const validarReglasNegocioVenta = async (body, moneda, tipoCambio, idVentaExcluir = null) => {
   if (await existeVentaActiva(body.id_operacion, body.id_tipo_costo, idVentaExcluir)) {
-    return "Ya existe una venta activa con ese tipo de costo para esa operacion.";
+    return "Ya existe una venta activa con ese tipo de costo para esa operación.";
   }
 
   const costo = await obtenerCostoActivoMismaOperacionTipo(body.id_operacion, body.id_tipo_costo);
@@ -185,8 +185,8 @@ router.get("/", async (_req, res) => {
 
     res.json(rows);
   } catch (error) {
-    console.error("Error al obtener ventas de operacion:", error);
-    res.status(500).json({ error: "Error al obtener ventas de operacion" });
+    console.error("Error al obtener ventas de operación:", error);
+    res.status(500).json({ error: "Error al obtener ventas de operación" });
   }
 });
 
@@ -214,7 +214,7 @@ router.post("/", async (req, res) => {
 
     if (relaciones.includes(false)) {
       return res.status(400).json({
-        error: "Uno de los registros relacionados no existe o esta inactivo.",
+        error: "Uno de los registros relacionados no existe o está inactivo.",
       });
     }
 
@@ -273,9 +273,9 @@ router.post("/", async (req, res) => {
       mensaje: "Venta registrada correctamente.",
     });
   } catch (error) {
-    console.error("Error al crear venta de operacion:", error);
+    console.error("Error al crear venta de operación:", error);
     res.status(500).json({
-      error: "Error al crear venta de operacion",
+      error: "Error al crear venta de operación",
       detalle: error.message,
     });
   }
@@ -306,7 +306,7 @@ router.put("/:id_venta", async (req, res) => {
 
     if (relaciones.includes(false)) {
       return res.status(400).json({
-        error: "Uno de los registros relacionados no existe o esta inactivo.",
+        error: "Uno de los registros relacionados no existe o está inactivo.",
       });
     }
 
@@ -357,9 +357,9 @@ router.put("/:id_venta", async (req, res) => {
 
     res.json({ mensaje: "Venta actualizada correctamente." });
   } catch (error) {
-    console.error("Error al actualizar venta de operacion:", error);
+    console.error("Error al actualizar venta de operación:", error);
     res.status(500).json({
-      error: "Error al actualizar venta de operacion",
+      error: "Error al actualizar venta de operación",
       detalle: error.message,
     });
   }
@@ -386,9 +386,9 @@ router.delete("/:id_venta", async (req, res) => {
 
     res.json({ mensaje: "Venta eliminada correctamente." });
   } catch (error) {
-    console.error("Error al eliminar venta de operacion:", error);
+    console.error("Error al eliminar venta de operación:", error);
     res.status(500).json({
-      error: "Error al eliminar venta de operacion",
+      error: "Error al eliminar venta de operación",
       detalle: error.message,
     });
   }

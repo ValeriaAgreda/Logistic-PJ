@@ -145,7 +145,7 @@ const Dashboard = () => {
       <div className="dashboard-hero mb-4">
         <div>
           <h1 className="dashboard-title">Dashboard de operaciones</h1>
-          <p className="dashboard-subtitle">Reportes conectados al backend para seguimiento comercial y logistico.</p>
+          <p className="dashboard-subtitle">Reportes conectados al backend para seguimiento comercial y logístico.</p>
         </div>
         <span className="dashboard-date">{new Date().toLocaleDateString("es-BO", { dateStyle: "full" })}</span>
       </div>
@@ -164,7 +164,7 @@ const Dashboard = () => {
         <div className="stat-panel">
           <span className="stat-label">Contenedores registrados</span>
           <strong className="stat-value">{metric(metrics.total_contenedores)}</strong>
-          <span className="stat-detail">disponibles en gestion logistica</span>
+          <span className="stat-detail">disponibles en gestión logística</span>
         </div>
       </div>
 
@@ -203,7 +203,7 @@ const Dashboard = () => {
           <div className="section-header">
             <div>
               <h5>Operaciones por estado</h5>
-              <small>{selectedStatusName ? `Clientes con estado ${selectedStatusName}` : "Distribucion general"}</small>
+              <small>{selectedStatusName ? `Clientes con estado ${selectedStatusName}` : "Distribución general"}</small>
             </div>
             <select
               className="form-select dashboard-filter"
@@ -235,7 +235,7 @@ const Dashboard = () => {
           <div className="section-header">
             <div>
               <h5>Tendencia mensual</h5>
-              <small>Operaciones asignadas en los ultimos meses</small>
+              <small>Operaciones asignadas en los últimos meses</small>
             </div>
           </div>
           <ResponsiveContainer width="100%" height={250}>
@@ -253,7 +253,7 @@ const Dashboard = () => {
           <div className="section-header">
             <div>
               <h5>Tipos de servicio</h5>
-              <small>Participacion por modalidad</small>
+              <small>Participación por modalidad</small>
             </div>
           </div>
           <ResponsiveContainer width="100%" height={250}>
@@ -288,7 +288,7 @@ const Dashboard = () => {
                 </div>
               ))
             ) : (
-              <div className="dashboard-empty small">Aun no hay costos o ventas registrados.</div>
+              <div className="dashboard-empty small">Aún no hay costos o ventas registrados.</div>
             )}
           </div>
         </div>
@@ -317,14 +317,14 @@ const Dashboard = () => {
           <div className="section-header">
             <div>
               <h5>Operaciones recientes</h5>
-              <small>Ultimas asignaciones registradas</small>
+              <small>Últimas asignaciones registradas</small>
             </div>
           </div>
           <div className="table-responsive">
             <table className="table table-sm align-middle mb-0">
               <thead>
                 <tr>
-                  <th>Codigo</th>
+                  <th>Código</th>
                   <th>Cliente</th>
                   <th>Servicio</th>
                   <th>Estado</th>

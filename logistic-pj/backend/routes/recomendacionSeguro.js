@@ -257,20 +257,20 @@ router.get("/operacion/:id_operacion", async (req, res) => {
 
     if (!recomendacion) {
       return res.status(404).json({
-        error: "Esta operacion aun no tiene recomendacion de seguro.",
+        error: "Esta operación aún no tiene recomendación de seguro.",
       });
     }
 
     if (!operacion) {
-      return res.status(404).json({ error: "Operacion no encontrada." });
+      return res.status(404).json({ error: "Operación no encontrada." });
     }
 
     const hashActual = calcularHashDatosOperacion(construirPayload(operacion));
     res.json(agregarEstadoVigencia(recomendacion, hashActual));
   } catch (error) {
-    console.error("Error al obtener recomendacion de seguro:", error);
+    console.error("Error al obtener recomendación de seguro:", error);
     res.status(500).json({
-      error: "Error al obtener recomendacion de seguro",
+      error: "Error al obtener recomendación de seguro",
       detalle: error.message,
     });
   }
@@ -281,7 +281,7 @@ router.post("/operacion/:id_operacion", async (req, res) => {
     const operacion = await obtenerOperacionConContenedores(req.params.id_operacion);
 
     if (!operacion) {
-      return res.status(404).json({ error: "Operacion no encontrada." });
+      return res.status(404).json({ error: "Operación no encontrada." });
     }
 
     const tipoServicio = String(operacion.tipo_servicio || "").trim().toLowerCase();
@@ -291,7 +291,7 @@ router.post("/operacion/:id_operacion", async (req, res) => {
 
     if (servicioPermiteContenedor && !esLcl && !operacion.contenedores.length) {
       return res.status(400).json({
-        error: "Esta operacion requiere al menos un contenedor asignado para recomendar seguro.",
+        error: "Esta operación requiere al menos un contenedor asignado para recomendar seguro.",
       });
     }
 
@@ -318,7 +318,7 @@ router.post("/operacion/:id_operacion", async (req, res) => {
 
     if (!flaskResponse.ok) {
       return res.status(502).json({
-        error: "El microservicio IA no pudo generar la recomendacion.",
+        error: "El microservicio IA no pudo generar la recomendación.",
         detalle: recomendacion?.detalle || recomendacion?.error || recomendacion,
       });
     }
@@ -342,9 +342,9 @@ router.post("/operacion/:id_operacion", async (req, res) => {
       )
     );
   } catch (error) {
-    console.error("Error al generar recomendacion de seguro:", error);
+    console.error("Error al generar recomendación de seguro:", error);
     res.status(500).json({
-      error: "Error al generar recomendacion de seguro",
+      error: "Error al generar recomendación de seguro",
       detalle: error.message,
     });
   }

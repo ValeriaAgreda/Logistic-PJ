@@ -17,8 +17,8 @@ router.get("/", async (_req, res) => {
 
     res.json(rows);
   } catch (err) {
-    console.error("Error al obtener estados de operacion:", err);
-    res.status(500).json({ error: "Error al obtener estados de operacion" });
+    console.error("Error al obtener estados de operación:", err);
+    res.status(500).json({ error: "Error al obtener estados de operación" });
   }
 });
 
@@ -37,13 +37,13 @@ router.get("/:id_estado_operacion", async (req, res) => {
     );
 
     if (rows.length === 0) {
-      return res.status(404).json({ error: "Estado de operacion no encontrado." });
+      return res.status(404).json({ error: "Estado de operación no encontrado." });
     }
 
     res.json(rows[0]);
   } catch (err) {
-    console.error("Error al obtener estado de operacion:", err);
-    res.status(500).json({ error: "Error al obtener estado de operacion" });
+    console.error("Error al obtener estado de operación:", err);
+    res.status(500).json({ error: "Error al obtener estado de operación" });
   }
 });
 
@@ -52,7 +52,7 @@ router.post("/", async (req, res) => {
     const { descripcion } = req.body;
 
     if (!descripcion || !String(descripcion).trim()) {
-      return res.status(400).json({ error: "La descripcion es obligatoria." });
+      return res.status(400).json({ error: "La descripción es obligatoria." });
     }
 
     const [result] = await db.query(
@@ -65,11 +65,11 @@ router.post("/", async (req, res) => {
 
     res.status(201).json({
       id_estado_operacion: result.insertId,
-      mensaje: "Estado de operacion creado correctamente.",
+      mensaje: "Estado de operación creado correctamente.",
     });
   } catch (err) {
-    console.error("Error al crear estado de operacion:", err);
-    res.status(500).json({ error: "Error al crear estado de operacion" });
+    console.error("Error al crear estado de operación:", err);
+    res.status(500).json({ error: "Error al crear estado de operación" });
   }
 });
 
@@ -79,7 +79,7 @@ router.put("/:id_estado_operacion", async (req, res) => {
     const { descripcion, estado } = req.body;
 
     if (!descripcion || !String(descripcion).trim()) {
-      return res.status(400).json({ error: "La descripcion es obligatoria." });
+      return res.status(400).json({ error: "La descripción es obligatoria." });
     }
 
     const [result] = await db.query(
@@ -95,13 +95,13 @@ router.put("/:id_estado_operacion", async (req, res) => {
     );
 
     if (result.affectedRows === 0) {
-      return res.status(404).json({ error: "Estado de operacion no encontrado." });
+      return res.status(404).json({ error: "Estado de operación no encontrado." });
     }
 
-    res.json({ mensaje: "Estado de operacion actualizado correctamente." });
+    res.json({ mensaje: "Estado de operación actualizado correctamente." });
   } catch (err) {
-    console.error("Error al actualizar estado de operacion:", err);
-    res.status(500).json({ error: "Error al actualizar estado de operacion" });
+    console.error("Error al actualizar estado de operación:", err);
+    res.status(500).json({ error: "Error al actualizar estado de operación" });
   }
 });
 
@@ -119,13 +119,13 @@ router.delete("/:id_estado_operacion", async (req, res) => {
     );
 
     if (result.affectedRows === 0) {
-      return res.status(404).json({ error: "Estado de operacion no encontrado." });
+      return res.status(404).json({ error: "Estado de operación no encontrado." });
     }
 
-    res.json({ mensaje: "Estado de operacion desactivado correctamente." });
+    res.json({ mensaje: "Estado de operación desactivado correctamente." });
   } catch (err) {
-    console.error("Error al eliminar estado de operacion:", err);
-    res.status(500).json({ error: "Error al eliminar estado de operacion" });
+    console.error("Error al eliminar estado de operación:", err);
+    res.status(500).json({ error: "Error al eliminar estado de operación" });
   }
 });
 

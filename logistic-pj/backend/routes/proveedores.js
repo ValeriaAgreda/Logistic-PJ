@@ -98,13 +98,13 @@ router.post("/", async (req, res) => {
 
     if (!validarTelefono(telefono)) {
       return res.status(400).json({
-        error: "El telefono debe incluir codigo de pais y entre 8 y 15 digitos.",
+        error: "El teléfono debe incluir código de país y entre 8 y 15 dígitos.",
       });
     }
 
     if (!validarNit(nit)) {
       return res.status(400).json({
-        error: "El NIT debe tener entre 5 y 12 digitos, solo numeros.",
+        error: "El NIT debe tener entre 5 y 12 dígitos, solo números.",
       });
     }
 
@@ -187,13 +187,13 @@ router.put("/:id_proveedor", async (req, res) => {
 
     if (!validarTelefono(telefono)) {
       return res.status(400).json({
-        error: "El telefono debe incluir codigo de pais y entre 8 y 15 digitos.",
+        error: "El teléfono debe incluir código de país y entre 8 y 15 dígitos.",
       });
     }
 
     if (!validarNit(nit)) {
       return res.status(400).json({
-        error: "El NIT debe tener entre 5 y 12 digitos, solo numeros.",
+        error: "El NIT debe tener entre 5 y 12 dígitos, solo números.",
       });
     }
 

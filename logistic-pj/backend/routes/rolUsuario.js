@@ -84,13 +84,13 @@ router.get("/:id_rol_usuario", async (req, res) => {
     );
 
     if (rows.length === 0) {
-      return res.status(404).json({ error: "Asignacion no encontrada." });
+      return res.status(404).json({ error: "Asignación no encontrada." });
     }
 
     res.json(rows[0]);
   } catch (err) {
-    console.error("Error al obtener asignacion de rol:", err);
-    res.status(500).json({ error: "Error al obtener asignacion de rol" });
+    console.error("Error al obtener asignación de rol:", err);
+    res.status(500).json({ error: "Error al obtener asignación de rol" });
   }
 });
 
@@ -109,7 +109,7 @@ router.post("/", async (req, res) => {
 
     if (!idUsuarioAsignacion) {
       return res.status(401).json({
-        error: "No se pudo identificar al usuario que realiza la asignacion.",
+        error: "No se pudo identificar al usuario que realiza la asignación.",
       });
     }
 
@@ -124,7 +124,7 @@ router.post("/", async (req, res) => {
     );
 
     if (usuarios.length === 0) {
-      return res.status(400).json({ error: "El usuario seleccionado no es valido." });
+      return res.status(400).json({ error: "El usuario seleccionado no es válido." });
     }
 
     const [roles] = await db.query(
@@ -135,7 +135,7 @@ router.post("/", async (req, res) => {
     );
 
     if (roles.length === 0) {
-      return res.status(400).json({ error: "El rol seleccionado no es valido." });
+      return res.status(400).json({ error: "El rol seleccionado no es válido." });
     }
 
     const [duplicados] = await db.query(
@@ -170,8 +170,8 @@ router.post("/", async (req, res) => {
       mensaje: "Rol asignado correctamente.",
     });
   } catch (err) {
-    console.error("Error al crear asignacion de rol:", err);
-    res.status(500).json({ error: "Error al crear asignacion de rol" });
+    console.error("Error al crear asignación de rol:", err);
+    res.status(500).json({ error: "Error al crear asignación de rol" });
   }
 });
 
@@ -199,7 +199,7 @@ router.put("/:id_rol_usuario", async (req, res) => {
     );
 
     if (actuales.length === 0) {
-      return res.status(404).json({ error: "Asignacion no encontrada." });
+      return res.status(404).json({ error: "Asignación no encontrada." });
     }
 
     const [usuarios] = await db.query(
@@ -210,7 +210,7 @@ router.put("/:id_rol_usuario", async (req, res) => {
     );
 
     if (usuarios.length === 0) {
-      return res.status(400).json({ error: "El usuario seleccionado no es valido." });
+      return res.status(400).json({ error: "El usuario seleccionado no es válido." });
     }
 
     const [roles] = await db.query(
@@ -221,7 +221,7 @@ router.put("/:id_rol_usuario", async (req, res) => {
     );
 
     if (roles.length === 0) {
-      return res.status(400).json({ error: "El rol seleccionado no es valido." });
+      return res.status(400).json({ error: "El rol seleccionado no es válido." });
     }
 
     const [duplicados] = await db.query(
@@ -249,13 +249,13 @@ router.put("/:id_rol_usuario", async (req, res) => {
     );
 
     if (result.affectedRows === 0) {
-      return res.status(404).json({ error: "Asignacion no encontrada." });
+      return res.status(404).json({ error: "Asignación no encontrada." });
     }
 
-    res.json({ mensaje: "Asignacion actualizada correctamente." });
+    res.json({ mensaje: "Asignación actualizada correctamente." });
   } catch (err) {
-    console.error("Error al actualizar asignacion de rol:", err);
-    res.status(500).json({ error: "Error al actualizar asignacion de rol" });
+    console.error("Error al actualizar asignación de rol:", err);
+    res.status(500).json({ error: "Error al actualizar asignación de rol" });
   }
 });
 
@@ -272,13 +272,13 @@ router.delete("/:id_rol_usuario", async (req, res) => {
     );
 
     if (result.affectedRows === 0) {
-      return res.status(404).json({ error: "Asignacion no encontrada." });
+      return res.status(404).json({ error: "Asignación no encontrada." });
     }
 
-    res.json({ mensaje: "Asignacion desactivada correctamente." });
+    res.json({ mensaje: "Asignación desactivada correctamente." });
   } catch (err) {
-    console.error("Error al eliminar asignacion de rol:", err);
-    res.status(500).json({ error: "Error al eliminar asignacion de rol" });
+    console.error("Error al eliminar asignación de rol:", err);
+    res.status(500).json({ error: "Error al eliminar asignación de rol" });
   }
 });
 

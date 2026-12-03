@@ -121,12 +121,12 @@ router.post("/", async (req, res) => {
     } = req.body;
 
     if (!numero_contenedor || !String(numero_contenedor).trim()) {
-      return res.status(400).json({ error: "El numero de contenedor es obligatorio." });
+      return res.status(400).json({ error: "El número de contenedor es obligatorio." });
     }
 
     if (await existeNumeroContenedorActivo(numero_contenedor)) {
       return res.status(400).json({
-        error: "Ya existe un contenedor registrado con ese numero.",
+        error: "Ya existe un contenedor registrado con ese número.",
       });
     }
 
@@ -154,7 +154,7 @@ router.post("/", async (req, res) => {
     );
 
     if (tipos.length === 0) {
-      return res.status(400).json({ error: "El tipo de contenedor no es valido." });
+      return res.status(400).json({ error: "El tipo de contenedor no es válido." });
     }
 
     const [result] = await db.query(
@@ -199,12 +199,12 @@ router.put("/:id_contenedor", async (req, res) => {
     } = req.body;
 
     if (!numero_contenedor || !String(numero_contenedor).trim()) {
-      return res.status(400).json({ error: "El numero de contenedor es obligatorio." });
+      return res.status(400).json({ error: "El número de contenedor es obligatorio." });
     }
 
     if (await existeNumeroContenedorActivo(numero_contenedor, id_contenedor)) {
       return res.status(400).json({
-        error: "Ya existe un contenedor registrado con ese numero.",
+        error: "Ya existe un contenedor registrado con ese número.",
       });
     }
 
@@ -224,7 +224,7 @@ router.put("/:id_contenedor", async (req, res) => {
     );
 
     if (tipos.length === 0) {
-      return res.status(400).json({ error: "El tipo de contenedor no es valido." });
+      return res.status(400).json({ error: "El tipo de contenedor no es válido." });
     }
 
     const [result] = await db.query(

@@ -54,39 +54,39 @@ CATALOGO_SEGUROS = {
     "ICC_A": {
         "nombre": "Carga con cobertura amplia - ICC (A)",
         "descripcion": (
-            "Cobertura amplia para carga con exposicion alta, mercancia fragil o valiosa, "
+            "Cobertura amplia para carga con exposición alta, mercancía frágil o valiosa, "
             "trayectos largos o transporte multimodal complejo."
         ),
     },
     "ICC_B": {
         "nombre": "Carga con cobertura intermedia - ICC (B)",
         "descripcion": (
-            "Cobertura intermedia de riesgos especificados para operaciones con exposicion moderada."
+            "Cobertura intermedia de riesgos especificados para operaciones con exposición moderada."
         ),
     },
     "ICC_C": {
-        "nombre": "Carga con cobertura basica - ICC (C)",
+        "nombre": "Carga con cobertura básica - ICC (C)",
         "descripcion": (
-            "Cobertura basica de riesgos especificados para mercancia ordinaria y exposicion menor."
+            "Cobertura básica de riesgos especificados para mercancía ordinaria y exposición menor."
         ),
     },
     "CARGA_REFRIGERADA": {
         "nombre": "Cobertura especializada para carga refrigerada",
         "descripcion": (
-            "Proteccion especializada para productos perecederos o sensibles a variaciones de temperatura."
+            "Protección especializada para productos perecederos o sensibles a variaciones de temperatura."
         ),
     },
     "MAQUINARIA_EQUIPOS": {
         "nombre": "Cobertura especializada para maquinaria y equipos",
         "descripcion": (
-            "Proteccion para maquinaria, equipos industriales y componentes que requieren manejo especial."
+            "Protección para maquinaria, equipos industriales y componentes que requieren manejo especial."
         ),
     },
     "RESPONSABILIDAD_TRANSPORTADOR": {
         "nombre": "Responsabilidad civil del transportador",
         "descripcion": (
             "Cobertura de la responsabilidad del transportador frente a daños a la carga; "
-            "no sustituye el seguro directo del propietario de la mercancia."
+            "no sustituye el seguro directo del propietario de la mercancía."
         ),
     },
     "NO_DETERMINABLE": {
@@ -98,11 +98,11 @@ CATALOGO_SEGUROS = {
 }
 COBERTURAS_ADICIONALES = {
     "ROBO_HURTO": "Robo, hurto y falta de entrega",
-    "HUMEDAD_OXIDACION": "Humedad, mojadura u oxidacion",
-    "DANOS_MANIPULACION": "Danos durante carga, descarga y manipulacion",
-    "PUERTA_A_PUERTA": "Extension puerta a puerta",
-    "GUERRA_HUELGAS": "Guerra, huelgas y conmocion civil",
-    "TEMPERATURA": "Variacion de temperatura o falla de refrigeracion",
+    "HUMEDAD_OXIDACION": "Humedad, mojadura u oxidación",
+    "DANOS_MANIPULACION": "Daños durante carga, descarga y manipulación",
+    "PUERTA_A_PUERTA": "Extensión puerta a puerta",
+    "GUERRA_HUELGAS": "Guerra, huelgas y conmoción civil",
+    "TEMPERATURA": "Variación de temperatura o falla de refrigeración",
     "NINGUNA": "Sin cobertura adicional sugerida",
 }
 GEMINI_RESPONSE_SCHEMA = {
@@ -327,21 +327,21 @@ def construir_prompt_gemini(operacion, analisis):
 
     return (
         "Eres un sistema de inteligencia artificial especializado en evaluar riesgos "
-        "de operaciones logisticas y recomendar seguros de carga. Evalua cada operacion "
-        "individualmente usando solo los datos y metricas entregadas. Tu debes determinar "
-        "toda la recomendacion: si requiere seguro, nivel de riesgo, puntaje de riesgo y "
-        "codigo de seguro recomendado. La decision final debe ser realizada por ti, no debes "
-        "copiar una respuesta generica ni asumir que todas las operaciones tienen el mismo riesgo. "
-        "Analiza como minimo los datos disponibles sobre producto, peso, volumen, cantidad, "
-        "modalidad de carga, contenedores, carga LCL o FCL, Incoterm, origen, destino, distancia, duracion, "
+        "de operaciones logísticas y recomendar seguros de carga. Evalúa cada operación "
+        "individualmente usando solo los datos y métricas entregadas. Tú debes determinar "
+        "toda la recomendación: si requiere seguro, nivel de riesgo, puntaje de riesgo y "
+        "código de seguro recomendado. La decisión final debe ser realizada por ti. No debes "
+        "copiar una respuesta genérica ni asumir que todas las operaciones tienen el mismo riesgo. "
+        "Analiza como mínimo los datos disponibles sobre producto, peso, volumen, cantidad, "
+        "modalidad de carga, contenedores, carga LCL o FCL, Incoterm, origen, destino, distancia, duración, "
         "clima, fechas, observaciones y datos faltantes. Compara conjuntamente los factores: "
         "una diferencia relevante debe reflejarse de forma razonada en el puntaje, nivel, motivos "
-        "o codigo de seguro. Selecciona exactamente una opcion del catalogo entregado y no inventes "
-        "nombres de polizas. No busques variedad artificial: elige la opcion que mejor corresponda "
-        "a los datos. No inventes datos externos, valores de mercancia, coberturas disponibles "
-        "ni precios. Si faltan datos importantes, indicalo en los motivos y reduce la confianza. "
-        "Devuelve exclusivamente JSON valido, "
-        "sin markdown ni texto adicional. No incluyas saltos de linea dentro de strings. "
+        "o código de seguro. Selecciona exactamente una opción del catálogo entregado y no inventes "
+        "nombres de pólizas. No busques variedad artificial: elige la opción que mejor corresponda "
+        "a los datos. No inventes datos externos, valores de mercancía, coberturas disponibles "
+        "ni precios. Si faltan datos importantes, indícalo en los motivos y reduce la confianza. "
+        "Devuelve exclusivamente JSON válido, "
+        "sin Markdown ni texto adicional. No incluyas saltos de línea dentro de cadenas de texto. "
         "Estructura exacta: "
         "{"
         '"requiere_seguro": boolean, '
@@ -356,12 +356,12 @@ def construir_prompt_gemini(operacion, analisis):
         '"acciones_recomendadas": [string], '
         '"confianza": "baja|media|alta"'
         "}. "
-        "El puntaje_riesgo debe estar entre 0 y 100 y debe ser decidido por tu analisis. "
+        "El puntaje_riesgo debe estar entre 0 y 100 y debe ser decidido por tu análisis. "
         "Usa NO_DETERMINABLE cuando falten datos esenciales para elegir responsablemente. "
-        "Usa NINGUNA como unica cobertura adicional cuando no corresponda sugerir otra. "
-        "El nivel, el puntaje, la necesidad de seguro y el codigo recomendado deben ser coherentes "
-        "entre si y estar sustentados por motivos vinculados a los datos de esta operacion. "
-        "La respuesta debe estar en espanol, ser breve, especifica y justificable para un sistema academico. "
+        "Usa NINGUNA como única cobertura adicional cuando no corresponda sugerir otra. "
+        "El nivel, el puntaje, la necesidad de seguro y el código recomendado deben ser coherentes "
+        "entre sí y estar sustentados por motivos vinculados a los datos de esta operación. "
+        "La respuesta debe estar en español, ser breve, específica y justificable para un sistema académico. "
         f"Datos: {json.dumps(contexto, ensure_ascii=False)}"
     )
 
@@ -497,12 +497,12 @@ def consultar_gemini(operacion, analisis):
         try:
             resultado = parsear_json_modelo(texto)
         except json.JSONDecodeError as error:
-            print(f"[Gemini] JSON invalido: {texto[:1000]}", flush=True)
-            return None, f"Gemini devolvio JSON invalido: {error}", metrica_gemini
+            print(f"[Gemini] JSON inválido: {texto[:1000]}", flush=True)
+            return None, f"Gemini devolvió JSON inválido: {error}", metrica_gemini
 
         if not validar_recomendacion_ia(resultado):
             print(f"[Gemini] Respuesta fuera del esquema esperado: {resultado}", flush=True)
-            return None, "Gemini devolvio una recomendacion incompleta o fuera del esquema", metrica_gemini
+            return None, "Gemini devolvió una recomendación incompleta o fuera del esquema", metrica_gemini
 
         resultado = normalizar_recomendacion_ia(resultado)
         resultado["modelo_ia"] = modelo
@@ -636,7 +636,7 @@ def evaluar_datos_externos(origen, destino, tipo_servicio):
             datos["disponible"] = True
     else:
         datos["nota_ruta"] = (
-            "OSRM no se uso porque solo calcula rutas terrestres y no representa "
+            "OSRM no se usó porque solo calcula rutas terrestres y no representa "
             f"correctamente un servicio {tipo_servicio or 'no especificado'}."
         )
         print(f"[IA externa] {datos['nota_ruta']}", flush=True)
@@ -657,7 +657,7 @@ def evaluar_datos_externos(origen, destino, tipo_servicio):
 @app.route("/", methods=["GET"])
 def home():
     return jsonify({
-        "servicio": "Microservicio IA de recomendacion de seguros",
+        "servicio": "Microservicio IA de recomendación de seguros",
         "estado": "activo",
     })
 
@@ -673,7 +673,7 @@ def metricas_uso():
             "consultas_realizadas": 0,
             "consultas_exitosas": 0,
             "tasa_generacion_exitosa_porcentaje": 0,
-            "mensaje": "Aun no existen consultas instrumentadas.",
+            "mensaje": "Aún no existen consultas instrumentadas.",
             "promedios": {
                 "tiempo_respuesta_segundos": 0,
                 "tokens_entrada": 0,
@@ -741,11 +741,11 @@ def recomendar_seguro():
 
     metricas_usadas = [
         f"modalidad de carga: {modalidad_carga}",
-        f"LCL: {'si' if es_lcl else 'no'}",
-        f"usa contenedores: {'si' if usa_contenedores else 'no'}",
+        f"LCL: {'sí' if es_lcl else 'no'}",
+        f"usa contenedores: {'sí' if usa_contenedores else 'no'}",
         f"peso total de la carga: {peso_total} kg",
         f"tipo de servicio: {data.get('tipo_servicio') or 'no especificado'}",
-        f"tipo de nacionalizacion: {data.get('tipo_nacionalizacion') or 'no especificado'}",
+        f"tipo de nacionalización: {data.get('tipo_nacionalizacion') or 'no especificado'}",
         f"Incoterm: {data.get('incoterm') or 'no especificado'}",
         f"producto: {data.get('producto') or 'no especificado'}",
         f"origen: {data.get('origen') or 'no especificado'}",
@@ -756,7 +756,7 @@ def recomendar_seguro():
         metricas_usadas.append(f"contenedores asignados: {len(contenedores)}")
         for indice, contenedor in enumerate(contenedores, start=1):
             metricas_usadas.append(
-                f"contenedor {indice}: numero {contenedor.get('numero_contenedor') or '-'}, "
+                f"contenedor {indice}: número {contenedor.get('numero_contenedor') or '-'}, "
                 f"tipo {contenedor.get('tipo_contenedor') or '-'}, "
                 f"naviera {contenedor.get('naviera') or '-'}, "
                 f"peso bruto {contenedor.get('peso_bruto') or 0} kg"
@@ -774,13 +774,13 @@ def recomendar_seguro():
         ])
 
     if data.get("nro_madre"):
-        metricas_usadas.append(f"numero madre: {data.get('nro_madre')}")
+        metricas_usadas.append(f"número madre: {data.get('nro_madre')}")
 
     if data.get("nro_hijo"):
-        metricas_usadas.append(f"numero hijo: {data.get('nro_hijo')}")
+        metricas_usadas.append(f"número hijo: {data.get('nro_hijo')}")
 
     if data.get("observacion"):
-        metricas_usadas.append(f"observaciones de operacion: {data.get('observacion')}")
+        metricas_usadas.append(f"observaciones de operación: {data.get('observacion')}")
 
     if data.get("etd"):
         metricas_usadas.append(f"ETD: {data.get('etd')}")
@@ -792,7 +792,7 @@ def recomendar_seguro():
     if ruta:
         metricas_usadas.extend([
             f"distancia terrestre estimada por OSRM: {ruta.get('distancia_km')} km",
-            f"duracion terrestre estimada por OSRM: {ruta.get('duracion_horas')} horas",
+            f"duración terrestre estimada por OSRM: {ruta.get('duracion_horas')} horas",
         ])
     elif datos_externos.get("nota_ruta"):
         metricas_usadas.append(datos_externos["nota_ruta"])
@@ -801,7 +801,7 @@ def recomendar_seguro():
         clima = datos_externos.get(etiqueta)
         if clima:
             metricas_usadas.append(
-                f"{etiqueta}: precipitacion {clima.get('precipitacion_mm')} mm, "
+                f"{etiqueta}: precipitación {clima.get('precipitacion_mm')} mm, "
                 f"lluvia {clima.get('lluvia_mm')} mm, viento {clima.get('viento_kmh')} km/h"
             )
 
@@ -855,7 +855,7 @@ def recomendar_seguro():
             metrica_gemini["error"] = error_ia
             guardar_metrica_uso(metrica_gemini)
         return jsonify({
-            "error": "Gemini no pudo generar la recomendacion.",
+            "error": "Gemini no pudo generar la recomendación.",
             "detalle": error_ia,
             "fuente_recomendacion": "gemini",
             "modelo_ia": ", ".join([GEMINI_MODEL, GEMINI_FALLBACK_MODELS]),

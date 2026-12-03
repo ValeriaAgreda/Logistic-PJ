@@ -9,7 +9,7 @@ const AppAlert = () => {
     originalAlertRef.current = window.alert;
 
     window.alert = (value) => {
-      setMessage(String(value || "Ocurrio un error inesperado."));
+      setMessage(String(value || "Ocurrió un error inesperado."));
       setVisible(true);
     };
 

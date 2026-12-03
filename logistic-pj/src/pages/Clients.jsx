@@ -1,3 +1,4 @@
+import RequiredMark from "../components/RequiredMark";
 import React, { useEffect, useMemo, useState } from "react";
 import "../styles/clients.css";
 import * as bootstrap from "bootstrap";
@@ -78,7 +79,7 @@ const Clients = () => {
     }
 
     if (!NIT_REGEX.test(nit)) {
-      e.nit = "El NIT debe tener entre 5 y 12 digitos, solo numeros.";
+      e.nit = "El NIT debe tener entre 5 y 12 dígitos, solo números.";
     }
 
     if (NIT_REGEX.test(nit)) {
@@ -288,7 +289,7 @@ const Clients = () => {
             </small>
           ) : (
             <small className="text-muted">
-              Selecciona un cliente para Editar/Eliminar
+              Selecciona un cliente para editar o eliminar
             </small>
           )}
         </div>
@@ -401,7 +402,7 @@ const Clients = () => {
                   ["direccion", "Dirección", "text"],
                 ].map(([field, label, type]) => (
                   <div className="mb-3" key={field}>
-                    <label className="form-label">{label}</label>
+                    <label className="form-label">{label}{["razon_social", "nit", "contacto"].includes(field) && <RequiredMark />}</label>
                     <input
                       type={type}
                       className={`form-control ${errores[field] ? "is-invalid" : ""}`}
@@ -469,7 +470,7 @@ const Clients = () => {
                     ["direccion", "Dirección", "text"],
                   ].map(([field, label, type]) => (
                     <div className="mb-3" key={field}>
-                      <label className="form-label">{label}</label>
+                      <label className="form-label">{label}{["razon_social", "nit", "contacto"].includes(field) && <RequiredMark />}</label>
                       <input
                         type={type}
                         className={`form-control ${errores[field] ? "is-invalid" : ""}`}

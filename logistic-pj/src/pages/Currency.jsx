@@ -1,3 +1,4 @@
+import RequiredMark from "../components/RequiredMark";
 import React, { useEffect, useMemo, useState } from "react";
 import * as bootstrap from "bootstrap";
 
@@ -19,15 +20,15 @@ const Currency = () => {
     const e = {};
 
     if (!moneda.descripcion || !moneda.descripcion.trim()) {
-      e.descripcion = "La descripcion es obligatoria.";
+      e.descripcion = "La descripción es obligatoria.";
     } else if (moneda.descripcion.trim().length > 50) {
-      e.descripcion = "La descripcion no puede superar 50 caracteres.";
+      e.descripcion = "La descripción no puede superar 50 caracteres.";
     }
 
     if (!moneda.codigo || !moneda.codigo.trim()) {
-      e.codigo = "El codigo es obligatorio.";
+      e.codigo = "El código es obligatorio.";
     } else if (moneda.codigo.trim().length > 50) {
-      e.codigo = "El codigo no puede superar 50 caracteres.";
+      e.codigo = "El código no puede superar 50 caracteres.";
     }
 
     return e;
@@ -232,7 +233,7 @@ const Currency = () => {
             </small>
           ) : (
             <small className="text-muted">
-              Selecciona una moneda para Editar/Eliminar
+              Selecciona una moneda para editar o eliminar
             </small>
           )}
         </div>
@@ -259,7 +260,7 @@ const Currency = () => {
               <label className="form-label">Buscar</label>
               <input
                 className="form-control"
-                placeholder="Buscar por descripcion o codigo..."
+                placeholder="Buscar por descripción o código..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
@@ -286,8 +287,8 @@ const Currency = () => {
                 <th style={{ width: 48 }} className="text-center">
                   #
                 </th>
-                <th>Descripcion</th>
-                <th>Codigo</th>
+                <th>Descripción</th>
+                <th>Código</th>
               </tr>
             </thead>
             <tbody>
@@ -329,7 +330,7 @@ const Currency = () => {
             </div>
             <div className="modal-body">
               <div className="mb-3">
-                <label className="form-label">Descripcion</label>
+                <label className="form-label">Descripción<RequiredMark /></label>
                 <input
                   type="text"
                   className={`form-control ${errores.descripcion ? "is-invalid" : ""}`}
@@ -347,7 +348,7 @@ const Currency = () => {
               </div>
 
               <div className="mb-3">
-                <label className="form-label">Codigo</label>
+                <label className="form-label">Código<RequiredMark /></label>
                 <input
                   type="text"
                   className={`form-control ${errores.codigo ? "is-invalid" : ""}`}
@@ -387,7 +388,7 @@ const Currency = () => {
               {monedaSeleccionada && (
                 <>
                   <div className="mb-3">
-                    <label className="form-label">Descripcion</label>
+                    <label className="form-label">Descripción<RequiredMark /></label>
                     <input
                       type="text"
                       className={`form-control ${errores.descripcion ? "is-invalid" : ""}`}
@@ -405,7 +406,7 @@ const Currency = () => {
                   </div>
 
                   <div className="mb-3">
-                    <label className="form-label">Codigo</label>
+                    <label className="form-label">Código<RequiredMark /></label>
                     <input
                       type="text"
                       className={`form-control ${errores.codigo ? "is-invalid" : ""}`}
@@ -446,7 +447,7 @@ const Currency = () => {
             <div className="modal-body">
               {monedaAEliminar && (
                 <p>
-                  Seguro que deseas desactivar <strong>{monedaAEliminar.descripcion}</strong>?
+                  ¿Seguro que deseas desactivar <strong>{monedaAEliminar.descripcion}</strong>?
                 </p>
               )}
             </div>

@@ -1,3 +1,4 @@
+import RequiredMark from "../components/RequiredMark";
 import React, { useEffect, useMemo, useState } from "react";
 import * as bootstrap from "bootstrap";
 
@@ -18,9 +19,9 @@ const OperationStatus = () => {
     const e = {};
 
     if (!estado.descripcion || !estado.descripcion.trim()) {
-      e.descripcion = "La descripcion es obligatoria.";
+      e.descripcion = "La descripción es obligatoria.";
     } else if (estado.descripcion.trim().length > 50) {
-      e.descripcion = "La descripcion no puede superar 50 caracteres.";
+      e.descripcion = "La descripción no puede superar 50 caracteres.";
     }
 
     return e;
@@ -35,13 +36,13 @@ const OperationStatus = () => {
       const data = await res.json();
 
       if (!res.ok) {
-        console.error(data?.error || "Error al obtener estados de operacion");
+        console.error(data?.error || "Error al obtener estados de operación");
         return;
       }
 
       setEstadosOperacion(Array.isArray(data) ? data : []);
     } catch (error) {
-      console.error("Error al obtener estados de operacion:", error);
+      console.error("Error al obtener estados de operación:", error);
     }
   };
 
@@ -88,7 +89,7 @@ const OperationStatus = () => {
       const data = await res.json();
 
       if (!res.ok) {
-        alert(data?.error || "Error al crear estado de operacion");
+        alert(data?.error || "Error al crear estado de operación");
         return;
       }
 
@@ -99,7 +100,7 @@ const OperationStatus = () => {
       setNuevoEstado(estadoInicial);
       setErrores({});
     } catch (error) {
-      console.error("Error al crear estado de operacion:", error);
+      console.error("Error al crear estado de operación:", error);
       alert("Error en el servidor");
     }
   };
@@ -129,7 +130,7 @@ const OperationStatus = () => {
       const data = await res.json();
 
       if (!res.ok) {
-        alert(data?.error || "Error al actualizar estado de operacion");
+        alert(data?.error || "Error al actualizar estado de operación");
         return;
       }
 
@@ -140,7 +141,7 @@ const OperationStatus = () => {
       setEstadoSeleccionado(null);
       setErrores({});
     } catch (error) {
-      console.error("Error al actualizar estado de operacion:", error);
+      console.error("Error al actualizar estado de operación:", error);
       alert("Error en el servidor");
     }
   };
@@ -160,7 +161,7 @@ const OperationStatus = () => {
       const data = await res.json();
 
       if (!res.ok) {
-        alert(data?.error || "Error al eliminar estado de operacion");
+        alert(data?.error || "Error al eliminar estado de operación");
         return;
       }
 
@@ -171,7 +172,7 @@ const OperationStatus = () => {
       setEstadoAEliminar(null);
       setSelectedId(null);
     } catch (error) {
-      console.error("Error al eliminar estado de operacion:", error);
+      console.error("Error al eliminar estado de operación:", error);
       alert("Error en el servidor");
     }
   };
@@ -229,7 +230,7 @@ const OperationStatus = () => {
             </small>
           ) : (
             <small className="text-muted">
-              Selecciona un estado de operacion para Editar/Eliminar
+              Selecciona un estado de operación para editar o eliminar
             </small>
           )}
         </div>
@@ -256,7 +257,7 @@ const OperationStatus = () => {
               <label className="form-label">Buscar</label>
               <input
                 className="form-control"
-                placeholder="Buscar por descripcion..."
+                placeholder="Buscar por descripción..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
@@ -283,7 +284,7 @@ const OperationStatus = () => {
                 <th style={{ width: 48 }} className="text-center">
                   #
                 </th>
-                <th>Descripcion</th>
+                <th>Descripción</th>
               </tr>
             </thead>
             <tbody>
@@ -324,12 +325,12 @@ const OperationStatus = () => {
         <div className="modal-dialog modal-dialog-centered">
           <div className="modal-content shadow rounded-3">
             <div className="modal-header">
-              <h5 className="modal-title">Agregar estado de operacion</h5>
+              <h5 className="modal-title">Agregar estado de operación</h5>
               <button className="btn-close" data-bs-dismiss="modal" />
             </div>
             <div className="modal-body">
               <div className="mb-3">
-                <label className="form-label">Descripcion</label>
+                <label className="form-label">Descripción<RequiredMark /></label>
                 <input
                   type="text"
                   className={`form-control ${
@@ -369,13 +370,13 @@ const OperationStatus = () => {
         <div className="modal-dialog modal-dialog-centered">
           <div className="modal-content shadow rounded-3">
             <div className="modal-header">
-              <h5 className="modal-title">Editar estado de operacion</h5>
+              <h5 className="modal-title">Editar estado de operación</h5>
               <button className="btn-close" data-bs-dismiss="modal" />
             </div>
             <div className="modal-body">
               {estadoSeleccionado && (
                 <div className="mb-3">
-                  <label className="form-label">Descripcion</label>
+                  <label className="form-label">Descripción<RequiredMark /></label>
                   <input
                     type="text"
                     className={`form-control ${
@@ -416,13 +417,13 @@ const OperationStatus = () => {
         <div className="modal-dialog modal-dialog-centered">
           <div className="modal-content shadow rounded-3">
             <div className="modal-header">
-              <h5 className="modal-title">Eliminar estado de operacion</h5>
+              <h5 className="modal-title">Eliminar estado de operación</h5>
               <button className="btn-close" data-bs-dismiss="modal" />
             </div>
             <div className="modal-body">
               {estadoAEliminar && (
                 <p>
-                  Seguro que deseas desactivar{" "}
+                  ¿Seguro que deseas desactivar{" "}
                   <strong>{estadoAEliminar.descripcion}</strong>?
                 </p>
               )}

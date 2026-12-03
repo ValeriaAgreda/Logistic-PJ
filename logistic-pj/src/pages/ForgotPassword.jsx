@@ -1,3 +1,4 @@
+import RequiredMark from "../components/RequiredMark";
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import "../styles/login.css";
@@ -83,7 +84,7 @@ const ForgotPassword = () => {
               {message && <div className="alert alert-success">{message}</div>}
 
               <div className="form-group mb-4">
-                <label>Correo registrado</label>
+                <label>Correo registrado<RequiredMark /></label>
                 <input
                   type="email"
                   className="form-control"

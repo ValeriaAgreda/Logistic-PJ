@@ -1,3 +1,4 @@
+import RequiredMark from "../components/RequiredMark";
 import React, { useEffect, useMemo, useState } from "react";
 import * as bootstrap from "bootstrap";
 
@@ -116,7 +117,7 @@ const SupplierRoutes = () => {
         console.error(dataRutas?.error || "Error al obtener rutas");
       }
     } catch (error) {
-      console.error("Error al cargar catalogos de proveedor-ruta:", error);
+      console.error("Error al cargar catálogos de proveedor-ruta:", error);
     }
   };
 
@@ -369,7 +370,7 @@ const SupplierRoutes = () => {
             </small>
           ) : (
             <small className="text-muted">
-              Selecciona una relacion para Editar/Eliminar
+              Selecciona una relación para editar o eliminar
             </small>
           )}
         </div>
@@ -474,7 +475,7 @@ const SupplierRoutes = () => {
             </div>
             <div className="modal-body">
               <div className="mb-3">
-                <label className="form-label">Proveedor</label>
+                <label className="form-label">Proveedor<RequiredMark /></label>
                 <select
                   className={`form-select ${errores.id_proveedor ? "is-invalid" : ""}`}
                   value={nuevaRelacion.id_proveedor}
@@ -498,7 +499,7 @@ const SupplierRoutes = () => {
               </div>
 
               <div className="mb-3">
-                <label className="form-label">Ruta</label>
+                <label className="form-label">Ruta<RequiredMark /></label>
                 <div className="d-flex gap-2 align-items-start">
                   <select
                     className={`form-select ${errores.id_ruta ? "is-invalid" : ""}`}
@@ -560,7 +561,7 @@ const SupplierRoutes = () => {
               {relacionSeleccionada && (
                 <>
                   <div className="mb-3">
-                    <label className="form-label">Proveedor</label>
+                    <label className="form-label">Proveedor<RequiredMark /></label>
                     <select
                       className={`form-select ${errores.id_proveedor ? "is-invalid" : ""}`}
                       value={relacionSeleccionada.id_proveedor}
@@ -584,7 +585,7 @@ const SupplierRoutes = () => {
                   </div>
 
                   <div className="mb-3">
-                    <label className="form-label">Ruta</label>
+                    <label className="form-label">Ruta<RequiredMark /></label>
                     <div className="d-flex gap-2 align-items-start">
                       <select
                         className={`form-select ${errores.id_ruta ? "is-invalid" : ""}`}
@@ -647,7 +648,7 @@ const SupplierRoutes = () => {
             <div className="modal-body">
               {relacionAEliminar && (
                 <p>
-                  Seguro que deseas eliminar la ruta{" "}
+                  ¿Seguro que deseas eliminar la ruta{" "}
                   <strong>
                     {relacionAEliminar.origen} - {relacionAEliminar.destino}
                   </strong>{" "}
@@ -676,7 +677,7 @@ const SupplierRoutes = () => {
             </div>
             <div className="modal-body">
               <div className="mb-3">
-                <label className="form-label">Origen</label>
+                <label className="form-label">Origen<RequiredMark /></label>
                 <input
                   type="text"
                   className={`form-control ${erroresRutaRapida.origen ? "is-invalid" : ""}`}
@@ -694,7 +695,7 @@ const SupplierRoutes = () => {
               </div>
 
               <div className="mb-3">
-                <label className="form-label">Destino</label>
+                <label className="form-label">Destino<RequiredMark /></label>
                 <input
                   type="text"
                   className={`form-control ${erroresRutaRapida.destino ? "is-invalid" : ""}`}

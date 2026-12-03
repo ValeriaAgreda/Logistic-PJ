@@ -1,3 +1,4 @@
+import RequiredMark from "../components/RequiredMark";
 import React, { useEffect, useMemo, useState } from "react";
 import * as bootstrap from "bootstrap";
 
@@ -246,7 +247,7 @@ const RouteCatalog = () => {
             </small>
           ) : (
             <small className="text-muted">
-              Selecciona una ruta para Editar/Eliminar
+              Selecciona una ruta para editar o eliminar
             </small>
           )}
         </div>
@@ -347,7 +348,7 @@ const RouteCatalog = () => {
                 ["destino", "Destino"],
               ].map(([campo, label]) => (
                 <div className="mb-3" key={campo}>
-                  <label className="form-label">{label}</label>
+                  <label className="form-label">{label}<RequiredMark /></label>
                   <input
                     type="text"
                     className={`form-control ${errores[campo] ? "is-invalid" : ""}`}
@@ -392,7 +393,7 @@ const RouteCatalog = () => {
                     ["destino", "Destino"],
                   ].map(([campo, label]) => (
                     <div className="mb-3" key={campo}>
-                      <label className="form-label">{label}</label>
+                      <label className="form-label">{label}<RequiredMark /></label>
                       <input
                         type="text"
                         className={`form-control ${errores[campo] ? "is-invalid" : ""}`}
@@ -434,7 +435,7 @@ const RouteCatalog = () => {
             <div className="modal-body">
               {rutaAEliminar && (
                 <p>
-                  Seguro que deseas desactivar la ruta{" "}
+                  ¿Seguro que deseas desactivar la ruta{" "}
                   <strong>
                     {rutaAEliminar.origen} - {rutaAEliminar.destino}
                   </strong>
